@@ -21,13 +21,19 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -127,7 +133,8 @@ fun HomeScreen(
 
     var sheetMode by remember { mutableStateOf<SheetMode?>(null) }
 
-    val topBarHeight = 100.dp
+    val topBarHeight = 120.dp
+    val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val background = MaterialTheme.colorScheme.background
 
     Box(Modifier.fillMaxSize()) {
@@ -168,7 +175,7 @@ fun HomeScreen(
                         LazyColumn(
                             state = listState,
                             modifier = Modifier.fillMaxSize(),
-                            contentPadding = PaddingValues(top = topBarHeight),
+                            contentPadding = PaddingValues(top = statusBarTop + topBarHeight),
                         ) {
                             itemsIndexed(
                                 state.items, key = { _, item -> item.task.id }) { index, item ->
@@ -208,7 +215,7 @@ fun HomeScreen(
                     Modifier
                         .align(Alignment.TopCenter)
                         .fillMaxWidth()
-                        .height(topBarHeight + 24.dp)
+                        .height(statusBarTop + topBarHeight + 24.dp)
                         .background(
                             Brush.verticalGradient(
                                 0f to background,
@@ -222,6 +229,7 @@ fun HomeScreen(
                     modifier = Modifier
                         .align(Alignment.TopCenter)
                         .fillMaxWidth()
+                        .statusBarsPadding()
                         .height(topBarHeight)
                         .padding(start = 16.dp, end = 16.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -513,7 +521,8 @@ private fun TaskSheet(
         AnimatedVisibility(
             visible = visible,
             modifier = Modifier
-                .align(Alignment.BottomCenter),
+                .align(Alignment.BottomCenter)
+                .imePadding(),
             enter = slideInVertically(animationSpec = tween(300)) { it },
             exit = slideOutVertically(animationSpec = tween(200)) { it },
         ) {
@@ -628,6 +637,7 @@ private fun SheetContent(
     ) {
         Column(
             Modifier
+                .navigationBarsPadding()
                 .padding(horizontal = 24.dp)
                 .padding(bottom = 24.dp),
         ) {

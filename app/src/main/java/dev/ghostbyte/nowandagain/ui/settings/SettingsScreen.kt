@@ -13,11 +13,16 @@ import androidx.annotation.RequiresApi
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -55,12 +60,12 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.work.ExistingWorkPolicy
+import dev.ghostbyte.nowandagain.BuildConfig
 import dev.ghostbyte.nowandagain.R
 import dev.ghostbyte.nowandagain.data.AppLanguage
 import dev.ghostbyte.nowandagain.data.SettingsRepository
 import dev.ghostbyte.nowandagain.data.ThemeMode
 import dev.ghostbyte.nowandagain.notifications.ReminderScheduler
-import dev.ghostbyte.nowandagain.ui.components.AppFooter
 import dev.ghostbyte.nowandagain.ui.components.ListDivider
 import dev.ghostbyte.nowandagain.ui.theme.TopBarButton
 import dev.ghostbyte.nowandagain.widget.WidgetPinner
@@ -94,13 +99,19 @@ fun SettingsScreen(onBack: () -> Unit) {
         onPauseOrDispose {}
     }
 
-    Column(
+    BoxWithConstraints(
         Modifier
             .fillMaxSize()
             .statusBarsPadding()
-            .verticalScroll(rememberScrollState()),
+            .navigationBarsPadding(),
     ) {
-        Row(
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = maxHeight)
+                .verticalScroll(rememberScrollState()),
+        ) {
+            Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(120.dp)
@@ -215,8 +226,18 @@ fun SettingsScreen(onBack: () -> Unit) {
             }
         }
 
-        //AppFooter(Modifier.padding(top = 64.dp))
+        Spacer(Modifier.weight(1f))
+
+        Text(
+            text = "v${BuildConfig.VERSION_NAME}",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+            modifier = Modifier
+                .align(Alignment.CenterHorizontally)
+                .padding(top = 48.dp, bottom = 24.dp),
+        )
     }
+}
 
     if (showTimePicker) {
         ReminderTimeDialog(

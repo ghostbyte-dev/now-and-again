@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Now & Again"
+rootProject.name = "now-and-again"
 include(":app")

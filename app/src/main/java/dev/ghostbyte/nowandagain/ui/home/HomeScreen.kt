@@ -7,6 +7,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -16,6 +17,7 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -33,6 +35,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -90,6 +93,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -104,6 +108,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -122,12 +127,14 @@ import dev.ghostbyte.nowandagain.ui.theme.AddTaskButton
 import dev.ghostbyte.nowandagain.ui.theme.SettingsButton
 import dev.ghostbyte.nowandagain.ui.theme.barColor
 import dev.ghostbyte.nowandagain.widget.WidgetPinner
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import kotlin.math.roundToInt
 
 private sealed interface SheetMode {
     data object Add : SheetMode
@@ -555,9 +562,6 @@ private fun TaskSheet(
     onSave: (String, Int, LocalDate?) -> Unit,
     onDelete: (() -> Unit)?,
 ) {
-    var visible by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { visible = true }
-
     var name by remember { mutableStateOf(initial?.name ?: "") }
     var days by remember { mutableIntStateOf(initial?.intervalDays ?: 3) }
     var lastDone by remember { mutableStateOf(initial?.lastDoneDate) }
@@ -570,6 +574,9 @@ private fun TaskSheet(
                 lastDone != initial.lastDoneDate
     }
 
+    val offsetY = remember { Animatable(0f) }
+    val scope = rememberCoroutineScope()
+
     fun handleDismiss() {
         if (initial != null && name.isNotBlank() && hasChanges) {
             onSave(name, days, lastDone)
@@ -578,7 +585,18 @@ private fun TaskSheet(
         }
     }
 
-    BackHandler(onBack = { handleDismiss() })
+    var visible by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { visible = true }
+
+    fun animateDismiss() {
+        scope.launch {
+            visible = false
+            delay(200)
+            handleDismiss()
+        }
+    }
+
+    BackHandler(onBack = { animateDismiss() })
 
     Box(Modifier.fillMaxSize()) {
         AnimatedVisibility(visible = visible, enter = fadeIn(), exit = fadeOut()) {
@@ -589,7 +607,7 @@ private fun TaskSheet(
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
-                        onClick = { handleDismiss() },
+                        onClick = { animateDismiss() },
                     )
             )
         }
@@ -602,19 +620,49 @@ private fun TaskSheet(
             enter = slideInVertically(animationSpec = tween(300)) { it },
             exit = slideOutVertically(animationSpec = tween(200)) { it },
         ) {
-            SheetContent(
-                initial = initial,
-                name = name,
-                onNameChange = { name = it },
-                days = days,
-                onDaysChange = { days = it },
-                lastDone = lastDone,
-                onLastDoneChange = { lastDone = it },
-                hasChanges = hasChanges,
-                onSave = { onSave(name, days, lastDone) },
-                onCancel = onDismiss,
-                onDelete = onDelete,
-            )
+            Box(
+                modifier = Modifier
+                    .offset { IntOffset(0, offsetY.value.roundToInt()) }
+            ) {
+                SheetContent(
+                    initial = initial,
+                    name = name,
+                    onNameChange = { name = it },
+                    days = days,
+                    onDaysChange = { days = it },
+                    lastDone = lastDone,
+                    onLastDoneChange = { lastDone = it },
+                    hasChanges = hasChanges,
+                    onSave = { onSave(name, days, lastDone) },
+                    onCancel = { animateDismiss() },
+                    onDelete = onDelete,
+                    dragHandleModifier = Modifier.pointerInput(Unit) {
+                        detectVerticalDragGestures(
+                            onDragEnd = {
+                                if (offsetY.value > 120.dp.toPx()) {
+                                    animateDismiss()
+                                } else {
+                                    scope.launch {
+                                        offsetY.animateTo(0f, animationSpec = tween(200))
+                                    }
+                                }
+                            },
+                            onDragCancel = {
+                                scope.launch {
+                                    offsetY.animateTo(0f, animationSpec = tween(200))
+                                }
+                            },
+                            onVerticalDrag = { change, dragAmount ->
+                                change.consume()
+                                scope.launch {
+                                    val newOffset = (offsetY.value + dragAmount).coerceAtLeast(0f)
+                                    offsetY.snapTo(newOffset)
+                                }
+                            }
+                        )
+                    }
+                )
+            }
         }
     }
 }
@@ -664,6 +712,7 @@ private fun SheetContent(
     onSave: () -> Unit,
     onCancel: () -> Unit,
     onDelete: (() -> Unit)?,
+    dragHandleModifier: Modifier = Modifier,
 ) {
     var showDatePicker by remember { mutableStateOf(false) }
     val dateFormat = remember { DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM) }
@@ -687,8 +736,25 @@ private fun SheetContent(
             Modifier
                 .navigationBarsPadding()
                 .padding(horizontal = 24.dp)
-                .padding(top = 24.dp, bottom = 24.dp),
+                .padding(bottom = 24.dp),
         ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .then(dragHandleModifier)
+                    .padding(vertical = 12.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(width = 36.dp, height = 4.dp)
+                        .background(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                            shape = RoundedCornerShape(2.dp),
+                        )
+                )
+            }
+            Spacer(Modifier.height(8.dp))
             OutlinedTextField(
                 value = name,
                 onValueChange = onNameChange,

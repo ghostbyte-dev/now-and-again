@@ -3,7 +3,7 @@ package dev.ghostbyte.nowandagain.domain
 import dev.ghostbyte.nowandagain.data.Task
 import dev.ghostbyte.nowandagain.data.currentLocalDate
 import dev.ghostbyte.nowandagain.data.startDate
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime

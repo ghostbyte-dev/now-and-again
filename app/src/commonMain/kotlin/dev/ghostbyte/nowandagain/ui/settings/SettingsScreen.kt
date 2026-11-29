@@ -109,6 +109,8 @@ fun SettingsScreen(
                 }
             }
 
+            PlatformLanguageSection()
+
             SectionLabel("Reminder")
             SettingsRow(
                 title = "Daily reminder",
@@ -157,7 +159,7 @@ private fun SettingsRow(
 }
 
 @Composable
-private fun SectionLabel(text: String) {
+internal fun SectionLabel(text: String) {
     Text(
         text,
         style = MaterialTheme.typography.labelLarge,

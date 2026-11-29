@@ -48,6 +48,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
@@ -102,10 +103,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.ghostbyte.nowandagain.data.AppDatabase
 import dev.ghostbyte.nowandagain.data.Task
 import dev.ghostbyte.nowandagain.data.currentLocalDate
-import dev.ghostbyte.nowandagain.domain.TaskStatus
-import dev.ghostbyte.nowandagain.domain.dueLabel
-import dev.ghostbyte.nowandagain.domain.intervalLabel
-import dev.ghostbyte.nowandagain.domain.lastDoneLabel
+import dev.ghostbyte.nowandagain.domain.*
 import dev.ghostbyte.nowandagain.ui.components.AppFooter
 import dev.ghostbyte.nowandagain.ui.components.ListDivider
 import dev.ghostbyte.nowandagain.ui.theme.AddTaskButton
@@ -319,7 +317,7 @@ private fun TaskListItem(
                     fontWeight = FontWeight.Bold,
                 )
                 Text(
-                    item.task.dueLabel(),
+                    item.task.dueLabelComposable(),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -365,12 +363,12 @@ private fun TaskListItem(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
-                item.task.lastDoneLabel(),
+                item.task.lastDoneLabelComposable(),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                item.task.intervalLabel(),
+                item.task.intervalLabelComposable(),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -438,7 +436,7 @@ private fun SampleTask() {
                         fontWeight = FontWeight.Bold,
                     )
                     Text(
-                        sample.dueLabel(),
+                        sample.dueLabelComposable(),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -749,6 +747,7 @@ private fun SheetContent(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun LastDoneDialog(
     initial: LocalDate?,

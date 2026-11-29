@@ -46,14 +46,18 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -61,6 +65,7 @@ import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -620,6 +625,8 @@ private fun SheetContent(
     onDelete: (() -> Unit)?,
     dragHandleModifier: Modifier = Modifier,
 ) {
+    var showDatePicker by remember { mutableStateOf(false) }
+
     val focusRequester = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
 
@@ -675,6 +682,30 @@ private fun SheetContent(
             Spacer(Modifier.height(24.dp))
             IntervalPicker(days = days, onChange = { onDaysChange(it.coerceIn(1, MAX_INTERVAL)) })
 
+            if (initial != null) {
+                Spacer(Modifier.height(16.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { showDatePicker = true }
+                        .padding(vertical = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(
+                        "Last done",
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    Text(
+                        lastDone?.toString() ?: "Not done yet",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            }
+
             Spacer(Modifier.height(16.dp))
 
             Row(
@@ -707,6 +738,47 @@ private fun SheetContent(
                 }
             }
         }
+    }
+
+    if (showDatePicker) {
+        LastDoneDialog(
+            initial = lastDone,
+            onConfirm = { onLastDoneChange(it); showDatePicker = false },
+            onDismiss = { showDatePicker = false },
+        )
+    }
+}
+
+@Composable
+private fun LastDoneDialog(
+    initial: LocalDate?,
+    onConfirm: (LocalDate) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val today = currentLocalDate()
+    val state = rememberDatePickerState(
+        initialSelectedDateMillis = (initial ?: today).toEpochDays() * 86400_000L,
+        selectableDates = object : SelectableDates {
+            override fun isSelectableDate(utcTimeMillis: Long) =
+                utcTimeMillis <= today.toEpochDays() * 86400_000L
+
+            override fun isSelectableYear(year: Int) = year <= today.year
+        },
+    )
+
+    DatePickerDialog(
+        onDismissRequest = onDismiss,
+        confirmButton = {
+            TextButton(
+                onClick = { state.selectedDateMillis?.let { onConfirm(LocalDate.fromEpochDays((it / 86400_000L).toInt())) } },
+                enabled = state.selectedDateMillis != null,
+            ) { Text("OK") }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("Cancel") }
+        },
+    ) {
+        DatePicker(state = state)
     }
 }
 

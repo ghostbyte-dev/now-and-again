@@ -165,6 +165,7 @@ fun SettingsScreen(
                             fontWeight = FontWeight.Bold,
                         )
                     }
+                    PlatformNotificationSettingsSection()
                 }
             }
 

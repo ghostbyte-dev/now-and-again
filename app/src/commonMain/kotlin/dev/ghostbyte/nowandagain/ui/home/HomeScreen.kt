@@ -170,6 +170,7 @@ fun HomeScreen(
     val taskDoneMessage = stringResource(Res.string.snackbar_task_done, "")
     val undoLabel = stringResource(Res.string.action_undo)
     val taskDeletedMessage = stringResource(Res.string.snackbar_task_deleted, "")
+    val requestNotification = rememberNotificationRequester()
 
     Box(Modifier.fillMaxSize()) {
         Scaffold(
@@ -305,6 +306,7 @@ fun HomeScreen(
                 onSave = { name, days, lastDone ->
                     if (editing == null) {
                         vm.addTask(name, days)
+                        requestNotification()
                     } else {
                         vm.editTask(editing, name, days, lastDone)
                     }

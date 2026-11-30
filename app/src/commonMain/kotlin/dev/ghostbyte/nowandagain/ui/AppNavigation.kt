@@ -41,6 +41,8 @@ fun AppNavigation(
             exitTransition = { slideOutHorizontally(tween(300)) { -it / 3 } + fadeOut(tween(300)) },
             popEnterTransition = { popEnter },
             popExitTransition = { popExit },
+            predictivePopEnterTransition = { popEnter },
+            predictivePopExitTransition = { popExit },
         ) {
             composable("home") {
                 HomeScreen(

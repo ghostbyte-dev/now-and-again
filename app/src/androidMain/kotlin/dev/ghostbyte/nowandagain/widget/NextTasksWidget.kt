@@ -200,7 +200,7 @@ private fun TaskRow(task: Task, now: LocalDateTime, barWidth: Dp) {
                     ),
                 )
                 Text(
-                    task.dueLabel(today),
+                    task.dueLabel(context.resources, today),
                     maxLines = 1,
                     style = TextStyle(
                         fontSize = 13.sp,

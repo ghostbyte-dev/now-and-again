@@ -75,15 +75,20 @@ android {
         applicationId = "dev.ghostbyte.nowandagain"
         minSdk = 29
         targetSdk = 37
-        versionCode = 3
-        versionName = "0.3"
+        versionCode = providers.gradleProperty("VERSION_CODE").get().toInt()
+        versionName = providers.gradleProperty("VERSION_NAME").get()
     }
 
     androidResources { localeFilters += listOf("en", "de") }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
     }
     compileOptions {

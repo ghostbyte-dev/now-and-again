@@ -42,6 +42,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.ghostbyte.nowandagain.appVersionName
 import dev.ghostbyte.nowandagain.data.SettingsRepository
 import dev.ghostbyte.nowandagain.data.ThemeMode
 import dev.ghostbyte.nowandagain.generated.resources.Res
@@ -172,7 +173,7 @@ fun SettingsScreen(
             Spacer(Modifier.weight(1f))
 
             Text(
-                text = "v0.2",
+                text = "v$appVersionName",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                 modifier = Modifier

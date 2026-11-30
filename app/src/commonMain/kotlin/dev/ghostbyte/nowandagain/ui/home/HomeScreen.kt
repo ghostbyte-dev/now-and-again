@@ -442,7 +442,7 @@ private fun EmptyState(onAdd: () -> Unit, modifier: Modifier = Modifier) {
             Spacer(Modifier.height(32.dp))
             Button(
                 onClick = onAdd,
-                shape = MaterialTheme.shapes.small,
+                shape = MaterialTheme.shapes.medium,
                 modifier = Modifier.fillMaxWidth(),
                 contentPadding = PaddingValues(horizontal = 28.dp, vertical = 16.dp),
             ) { Text(stringResource(Res.string.empty_action)) }

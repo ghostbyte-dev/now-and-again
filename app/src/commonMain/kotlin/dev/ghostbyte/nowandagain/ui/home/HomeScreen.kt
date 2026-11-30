@@ -272,7 +272,7 @@ fun HomeScreen(
                         .fillMaxWidth()
                         .statusBarsPadding()
                         .height(topBarHeight)
-                        .padding(start = 16.dp, end = 16.dp),
+                        .padding(horizontal = 20.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {

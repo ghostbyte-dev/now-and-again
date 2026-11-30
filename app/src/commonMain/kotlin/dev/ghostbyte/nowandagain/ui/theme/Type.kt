@@ -1,26 +1,31 @@
 package dev.ghostbyte.nowandagain.ui.theme
 
 import androidx.compose.material3.Typography
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.font.FontFamily
+import dev.ghostbyte.nowandagain.generated.resources.Res
+import dev.ghostbyte.nowandagain.generated.resources.geist_variable
+import org.jetbrains.compose.resources.Font
 
-val AppFontFamily = FontFamily.Default
-
-private val base = Typography()
-
-val Typography = Typography(
-    displayLarge = base.displayLarge.copy(fontFamily = AppFontFamily),
-    displayMedium = base.displayMedium.copy(fontFamily = AppFontFamily),
-    displaySmall = base.displaySmall.copy(fontFamily = AppFontFamily),
-    headlineLarge = base.headlineLarge.copy(fontFamily = AppFontFamily),
-    headlineMedium = base.headlineMedium.copy(fontFamily = AppFontFamily),
-    headlineSmall = base.headlineSmall.copy(fontFamily = AppFontFamily),
-    titleLarge = base.titleLarge.copy(fontFamily = AppFontFamily),
-    titleMedium = base.titleMedium.copy(fontFamily = AppFontFamily),
-    titleSmall = base.titleSmall.copy(fontFamily = AppFontFamily),
-    bodyLarge = base.bodyLarge.copy(fontFamily = AppFontFamily),
-    bodyMedium = base.bodyMedium.copy(fontFamily = AppFontFamily),
-    bodySmall = base.bodySmall.copy(fontFamily = AppFontFamily),
-    labelLarge = base.labelLarge.copy(fontFamily = AppFontFamily),
-    labelMedium = base.labelMedium.copy(fontFamily = AppFontFamily),
-    labelSmall = base.labelSmall.copy(fontFamily = AppFontFamily),
-)
+@Composable
+fun appTypography(): Typography {
+    val geistFont = FontFamily(Font(Res.font.geist_variable))
+    val base = Typography()
+    return Typography(
+        displayLarge = base.displayLarge.copy(fontFamily = geistFont),
+        displayMedium = base.displayMedium.copy(fontFamily = geistFont),
+        displaySmall = base.displaySmall.copy(fontFamily = geistFont),
+        headlineLarge = base.headlineLarge.copy(fontFamily = geistFont),
+        headlineMedium = base.headlineMedium.copy(fontFamily = geistFont),
+        headlineSmall = base.headlineSmall.copy(fontFamily = geistFont),
+        titleLarge = base.titleLarge.copy(fontFamily = geistFont),
+        titleMedium = base.titleMedium.copy(fontFamily = geistFont),
+        titleSmall = base.titleSmall.copy(fontFamily = geistFont),
+        bodyLarge = base.bodyLarge.copy(fontFamily = geistFont),
+        bodyMedium = base.bodyMedium.copy(fontFamily = geistFont),
+        bodySmall = base.bodySmall.copy(fontFamily = geistFont),
+        labelLarge = base.labelLarge.copy(fontFamily = geistFont),
+        labelMedium = base.labelMedium.copy(fontFamily = geistFont),
+        labelSmall = base.labelSmall.copy(fontFamily = geistFont),
+    )
+}

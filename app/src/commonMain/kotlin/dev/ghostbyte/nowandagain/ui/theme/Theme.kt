@@ -81,7 +81,7 @@ fun NowAndAgainTheme(
     ) {
         MaterialTheme(
             colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme,
-            typography = Typography,
+            typography = appTypography(),
             shapes = AppShapes,
             content = content,
         )

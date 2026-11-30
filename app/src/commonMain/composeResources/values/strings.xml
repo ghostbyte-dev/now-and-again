@@ -30,7 +30,8 @@
 
     <!-- Empty state -->
     <string name="empty_title">A deadline that resets</string>
-    <string name="empty_body">Choose the longest break you\'re okay with. Tap the check whenever you\'ve done it, and the timer starts over. Doing it earlier is always fine.</string>    <string name="empty_action">Add your first task</string>
+    <string name="empty_body">Choose the longest break you're okay with. Tap the check whenever you've done it, and the timer starts over. Doing it earlier is always fine.</string>
+    <string name="empty_action">Add your first task</string>
     <string name="empty_sample_name">Call Sam</string>
 
     <!-- Footer -->
@@ -59,7 +60,7 @@
     <string name="widget_empty">Nothing to keep up with</string>
 
     <string name="widget_hint_title">Put your tasks on your home screen</string>
-    <string name="widget_hint_body">See what\'s due at a glance and tick tasks off right from your home screen.</string>
+    <string name="widget_hint_body">See what's due at a glance and tick tasks off right from your home screen.</string>
     <string name="widget_hint_manual">Long-press your home screen, choose Widgets and look for %1$s.</string>
     <string name="widget_hint_action">Add widget</string>
     <string name="widget_hint_close">Hide hint</string>

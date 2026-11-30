@@ -131,6 +131,8 @@ fun SettingsScreen(
                 Switch(checked = settings.reminderEnabled, onCheckedChange = null)
             }
 
+            PlatformWidgetSettingSection()
+
             Spacer(Modifier.weight(1f))
 
             Text(

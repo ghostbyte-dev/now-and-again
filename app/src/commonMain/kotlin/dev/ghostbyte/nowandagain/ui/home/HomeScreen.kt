@@ -454,52 +454,66 @@ private fun EmptyState(onAdd: () -> Unit, modifier: Modifier = Modifier) {
 private fun SampleTask() {
     val sampleName = stringResource(Res.string.empty_sample_name)
     val sample = remember(sampleName) {
-        val yesterday = currentLocalDate()
+        val today = currentLocalDate()
+        val yesterday = LocalDate.fromEpochDays(today.toEpochDays() - 1)
         Task(name = sampleName, intervalDays = 3, createdDate = yesterday, lastDoneDate = yesterday)
     }
 
-    Surface(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clearAndSetSemantics {},
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+            .clearAndSetSemantics {}
+            .padding(vertical = 12.dp),
     ) {
-        Column(Modifier.padding(20.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        sample.name,
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Text(
-                        sample.dueLabelComposable(),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Box(
-                    modifier = Modifier
-                        .size(44.dp)
-                        .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(10.dp)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        painter = rememberCheckIcon(),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(24.dp),
-                    )
-                }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    sample.name,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    sample.dueLabelComposable(),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
-            Spacer(Modifier.height(12.dp))
-            SegmentedProgressBar(
-                progress = 1f / 3f,
-                days = 3,
-                color = MaterialTheme.colorScheme.primary,
-                gapColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            Spacer(Modifier.width(16.dp))
+            FilledIconButton(
+                onClick = {},
+                enabled = false,
+                modifier = Modifier.size(44.dp),
+                shape = RoundedCornerShape(10.dp),
+            ) {
+                Icon(
+                    painter = rememberCheckIcon(),
+                    contentDescription = null,
+                    modifier = Modifier.size(24.dp),
+                )
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+
+        SegmentedProgressBar(
+            progress = 1f / 3f,
+            days = 3,
+            color = MaterialTheme.colorScheme.primary,
+        )
+
+        Spacer(Modifier.height(8.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(
+                sample.lastDoneLabelComposable(),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                sample.intervalLabelComposable(),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }

@@ -1,0 +1,92 @@
+<resources>
+    <string name="app_name">Now &amp; Again</string>
+    <string name="widget_description">Your next tasks at a glance</string>
+
+    <!-- Actions -->
+    <string name="action_undo">Undo</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+
+    <!-- Accessibility -->
+    <string name="cd_add_task">Add task</string>
+    <string name="cd_done_today">Done today</string>
+    <string name="cd_open_website">Open ghostbyte.dev</string>
+
+    <!-- Snackbars -->
+    <string name="snackbar_task_done">%1$s done</string>
+    <string name="snackbar_task_deleted">%1$s deleted</string>
+
+    <!-- Task sheet -->
+    <string name="field_task">Task</string>
+    <string name="picker_label">At least every</string>
+    <plurals name="unit_days">
+        <item quantity="one">day</item>
+        <item quantity="other">days</item>
+    </plurals>
+    <string name="preset_daily">Daily</string>
+    <string name="preset_weekly">Weekly</string>
+    <string name="preset_days">%1$d days</string>
+    <string name="preset_weeks">%1$d weeks</string>
+
+    <!-- Empty state -->
+    <string name="empty_title">A deadline that resets</string>
+    <string name="empty_body">Choose the longest break you\'re okay with. Tap the check whenever you\'ve done it, and the timer starts over. Doing it earlier is always fine.</string>    <string name="empty_action">Add your first task</string>
+    <string name="empty_sample_name">Call Sam</string>
+
+    <!-- Footer -->
+    <string name="footer_credit" translatable="false">A Ghostbyte Production</string>
+
+    <!-- Task labels -->
+    <string name="overdue_one_day">Overdue by 1 day</string>
+    <string name="overdue_days">Overdue by %1$d days</string>
+    <string name="due_today">Due today</string>
+    <string name="until_tomorrow">Until tomorrow</string>
+    <string name="until_date">Until %1$s</string>
+    <string name="interval_every_day">At least every day</string>
+    <string name="interval_every_week">At least every week</string>
+    <string name="interval_every_weeks">At least every %1$d weeks</string>
+    <string name="interval_every_days">At least every %1$d days</string>
+    <string name="last_done_never">Not done yet</string>
+    <string name="last_done_today">Done today</string>
+    <string name="last_done_yesterday">Done yesterday</string>
+    <string name="last_done_days_ago">Done %1$d days ago</string>
+
+    <!-- Notification and widget -->
+    <string name="channel_name">Daily reminder</string>
+    <string name="channel_description">A morning summary of tasks that are due</string>
+    <string name="notification_title_many">%1$d tasks need you today</string>
+    <string name="notification_more">+%1$d more</string>
+    <string name="widget_empty">Nothing to keep up with</string>
+
+    <string name="widget_hint_title">Put your tasks on your home screen</string>
+    <string name="widget_hint_body">See what\'s due at a glance and tick tasks off right from your home screen.</string>
+    <string name="widget_hint_manual">Long-press your home screen, choose Widgets and look for %1$s.</string>
+    <string name="widget_hint_action">Add widget</string>
+    <string name="widget_hint_close">Hide hint</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="cd_open_settings">Open settings</string>
+    <string name="cd_back">Back</string>
+    <string name="section_appearance">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="section_reminder">Reminder</string>
+    <string name="setting_reminder">Daily reminder</string>
+    <string name="setting_reminder_time">Time</string>
+    <string name="notifications_blocked">Notifications are turned off for this app.</string>
+    <string name="notifications_open_settings">Open settings</string>
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Cancel</string>
+
+    <string name="setting_widget">Home screen widget</string>
+    <string name="setting_widget_action">Add</string>
+
+    <string name="cd_mark_done">Mark %1$s as done</string>
+    <string name="field_last_done">Last done</string>
+
+    <string name="section_widget">Widget</string>
+
+    <string name="section_language">Language</string>
+    <string name="language_system">System</string>
+</resources>

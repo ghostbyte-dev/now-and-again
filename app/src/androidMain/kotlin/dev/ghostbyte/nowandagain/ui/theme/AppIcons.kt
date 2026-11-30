@@ -18,4 +18,7 @@ actual fun rememberSettingsIcon(): Painter = painterResource(R.drawable.ic_setti
 actual fun rememberBackIcon(): Painter = painterResource(R.drawable.ic_back)
 
 @Composable
+actual fun rememberCloseIcon(): Painter = painterResource(R.drawable.ic_close)
+
+@Composable
 actual fun rememberCowIcon(): Painter = painterResource(R.drawable.cow)

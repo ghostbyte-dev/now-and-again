@@ -147,6 +147,7 @@ private sealed interface SheetMode {
 }
 
 private const val FOOTER_KEY = "footer"
+private const val HINT_KEY = "widget_hint"
 private val FOOTER_MIN_HEIGHT = 200.dp
 
 @Composable
@@ -235,6 +236,13 @@ fun HomeScreen(
                                         },
                                     )
                                 }
+                            }
+
+                            item(key = HINT_KEY) {
+                                PlatformWidgetHint(
+                                    hasItems = state.items.isNotEmpty(),
+                                    modifier = Modifier.animateItem(),
+                                )
                             }
 
                             item(key = FOOTER_KEY) {

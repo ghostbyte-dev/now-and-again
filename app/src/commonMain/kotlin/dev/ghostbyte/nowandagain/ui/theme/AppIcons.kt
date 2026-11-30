@@ -16,4 +16,7 @@ expect fun rememberSettingsIcon(): Painter
 expect fun rememberBackIcon(): Painter
 
 @Composable
+expect fun rememberCloseIcon(): Painter
+
+@Composable
 expect fun rememberCowIcon(): Painter

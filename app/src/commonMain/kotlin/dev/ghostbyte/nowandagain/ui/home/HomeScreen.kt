@@ -104,6 +104,30 @@ import dev.ghostbyte.nowandagain.data.AppDatabase
 import dev.ghostbyte.nowandagain.data.Task
 import dev.ghostbyte.nowandagain.data.currentLocalDate
 import dev.ghostbyte.nowandagain.domain.*
+import dev.ghostbyte.nowandagain.generated.resources.Res
+import dev.ghostbyte.nowandagain.generated.resources.action_cancel
+import dev.ghostbyte.nowandagain.generated.resources.action_delete
+import dev.ghostbyte.nowandagain.generated.resources.action_ok
+import dev.ghostbyte.nowandagain.generated.resources.action_save
+import dev.ghostbyte.nowandagain.generated.resources.action_undo
+import dev.ghostbyte.nowandagain.generated.resources.app_name
+import dev.ghostbyte.nowandagain.generated.resources.cd_done_today
+import dev.ghostbyte.nowandagain.generated.resources.cd_mark_done
+import dev.ghostbyte.nowandagain.generated.resources.empty_action
+import dev.ghostbyte.nowandagain.generated.resources.empty_body
+import dev.ghostbyte.nowandagain.generated.resources.empty_sample_name
+import dev.ghostbyte.nowandagain.generated.resources.empty_title
+import dev.ghostbyte.nowandagain.generated.resources.field_last_done
+import dev.ghostbyte.nowandagain.generated.resources.field_task
+import dev.ghostbyte.nowandagain.generated.resources.last_done_never
+import dev.ghostbyte.nowandagain.generated.resources.picker_label
+import dev.ghostbyte.nowandagain.generated.resources.preset_daily
+import dev.ghostbyte.nowandagain.generated.resources.preset_days
+import dev.ghostbyte.nowandagain.generated.resources.preset_weekly
+import dev.ghostbyte.nowandagain.generated.resources.preset_weeks
+import dev.ghostbyte.nowandagain.generated.resources.snackbar_task_deleted
+import dev.ghostbyte.nowandagain.generated.resources.snackbar_task_done
+import dev.ghostbyte.nowandagain.generated.resources.unit_days
 import dev.ghostbyte.nowandagain.ui.components.AppFooter
 import dev.ghostbyte.nowandagain.ui.components.ListDivider
 import dev.ghostbyte.nowandagain.ui.theme.AddTaskButton
@@ -113,6 +137,8 @@ import dev.ghostbyte.nowandagain.ui.theme.rememberCheckIcon
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
 private sealed interface SheetMode {
@@ -139,6 +165,10 @@ fun HomeScreen(
     val topBarHeight = 120.dp
     val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val background = MaterialTheme.colorScheme.background
+
+    val taskDoneMessage = stringResource(Res.string.snackbar_task_done, "")
+    val undoLabel = stringResource(Res.string.action_undo)
+    val taskDeletedMessage = stringResource(Res.string.snackbar_task_deleted, "")
 
     Box(Modifier.fillMaxSize()) {
         Scaffold(
@@ -194,8 +224,8 @@ fun HomeScreen(
                                             scope.launch {
                                                 snackbarHostState.currentSnackbarData?.dismiss()
                                                 val result = snackbarHostState.showSnackbar(
-                                                    message = "${item.task.name} done",
-                                                    actionLabel = "Undo",
+                                                    message = taskDoneMessage.replace("%1\$s", item.task.name).ifEmpty { "${item.task.name} done" },
+                                                    actionLabel = undoLabel,
                                                     duration = SnackbarDuration.Short,
                                                 )
                                                 if (result == SnackbarResult.ActionPerformed) {
@@ -239,7 +269,7 @@ fun HomeScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "Now & Again",
+                        text = stringResource(Res.string.app_name),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
@@ -279,8 +309,8 @@ fun HomeScreen(
                         scope.launch {
                             snackbarHostState.currentSnackbarData?.dismiss()
                             val result = snackbarHostState.showSnackbar(
-                                message = "${task.name} deleted",
-                                actionLabel = "Undo",
+                                message = taskDeletedMessage.replace("%1\$s", task.name).ifEmpty { "${task.name} deleted" },
+                                actionLabel = undoLabel,
                                 duration = SnackbarDuration.Short,
                             )
                             if (result == SnackbarResult.ActionPerformed) vm.undoDelete(task)
@@ -330,7 +360,7 @@ private fun TaskListItem(
                 Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
                     Icon(
                         painter = rememberCheckIcon(),
-                        contentDescription = "Done today",
+                        contentDescription = stringResource(Res.string.cd_done_today),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(24.dp),
                     )
@@ -343,7 +373,7 @@ private fun TaskListItem(
                 ) {
                     Icon(
                         painter = rememberCheckIcon(),
-                        contentDescription = "Mark done",
+                        contentDescription = stringResource(Res.string.cd_mark_done, item.task.name),
                         modifier = Modifier.size(24.dp),
                     )
                 }
@@ -391,13 +421,13 @@ private fun EmptyState(onAdd: () -> Unit, modifier: Modifier = Modifier) {
             SampleTask()
             Spacer(Modifier.height(40.dp))
             Text(
-                "A deadline that resets",
+                stringResource(Res.string.empty_title),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold
             )
             Spacer(Modifier.height(12.dp))
             Text(
-                "Choose the longest break you're okay with. Tap the check whenever you've done it, and the timer starts over. Doing it earlier is always fine.",
+                stringResource(Res.string.empty_body),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -407,16 +437,17 @@ private fun EmptyState(onAdd: () -> Unit, modifier: Modifier = Modifier) {
                 shape = MaterialTheme.shapes.small,
                 modifier = Modifier.fillMaxWidth(),
                 contentPadding = PaddingValues(horizontal = 28.dp, vertical = 16.dp),
-            ) { Text("Add your first task") }
+            ) { Text(stringResource(Res.string.empty_action)) }
         }
     }
 }
 
 @Composable
 private fun SampleTask() {
-    val sample = remember {
+    val sampleName = stringResource(Res.string.empty_sample_name)
+    val sample = remember(sampleName) {
         val yesterday = currentLocalDate()
-        Task(name = "Call Sam", intervalDays = 3, createdDate = yesterday, lastDoneDate = yesterday)
+        Task(name = sampleName, intervalDays = 3, createdDate = yesterday, lastDoneDate = yesterday)
     }
 
     Surface(
@@ -431,7 +462,7 @@ private fun SampleTask() {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(
-                        "Call Sam",
+                        sample.name,
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                     )
@@ -666,7 +697,7 @@ private fun SheetContent(
             OutlinedTextField(
                 value = name,
                 onValueChange = onNameChange,
-                label = { Text("Task") },
+                label = { Text(stringResource(Res.string.field_task)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(
                     capitalization = KeyboardCapitalization.Sentences,
@@ -692,11 +723,11 @@ private fun SheetContent(
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Text(
-                        "Last done",
+                        stringResource(Res.string.field_last_done),
                         style = MaterialTheme.typography.titleMedium,
                     )
                     Text(
-                        lastDone?.toString() ?: "Not done yet",
+                        lastDone?.toString() ?: stringResource(Res.string.last_done_never),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                     )
@@ -717,7 +748,7 @@ private fun SheetContent(
                         colors = ButtonDefaults.textButtonColors(
                             contentColor = MaterialTheme.colorScheme.error,
                         ),
-                    ) { Text("Delete") }
+                    ) { Text(stringResource(Res.string.action_delete)) }
                 } else {
                     Spacer(Modifier.width(1.dp))
                 }
@@ -726,13 +757,13 @@ private fun SheetContent(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     TextButton(onClick = onCancel) {
-                        Text("Cancel")
+                        Text(stringResource(Res.string.action_cancel))
                     }
                     Button(
                         onClick = onSave,
                         enabled = name.isNotBlank() && hasChanges,
                         shape = MaterialTheme.shapes.small,
-                    ) { Text("Save") }
+                    ) { Text(stringResource(Res.string.action_save)) }
                 }
             }
         }
@@ -771,10 +802,10 @@ private fun LastDoneDialog(
             TextButton(
                 onClick = { state.selectedDateMillis?.let { onConfirm(LocalDate.fromEpochDays((it / 86400_000L).toInt())) } },
                 enabled = state.selectedDateMillis != null,
-            ) { Text("OK") }
+            ) { Text(stringResource(Res.string.action_ok)) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(Res.string.action_cancel)) }
         },
     ) {
         DatePicker(state = state)
@@ -787,17 +818,17 @@ private val presets = listOf(1, 2, 3, 7, 14, 30)
 
 @Composable
 private fun presetLabel(days: Int): String = when (days) {
-    1 -> "Daily"
-    7 -> "Weekly"
-    14 -> "2 weeks"
-    else -> "$days days"
+    1 -> stringResource(Res.string.preset_daily)
+    7 -> stringResource(Res.string.preset_weekly)
+    14 -> stringResource(Res.string.preset_weeks, 2)
+    else -> stringResource(Res.string.preset_days, days)
 }
 
 @Composable
 private fun IntervalPicker(days: Int, onChange: (Int) -> Unit) {
     Column {
         Text(
-            "At least every",
+            stringResource(Res.string.picker_label),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -817,7 +848,7 @@ private fun IntervalPicker(days: Int, onChange: (Int) -> Unit) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("$days", style = MaterialTheme.typography.displayMedium)
                 Text(
-                    if (days == 1) "day" else "days",
+                    pluralStringResource(Res.plurals.unit_days, days),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

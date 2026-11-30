@@ -60,6 +60,10 @@ room {
     schemaDirectory("$projectDir/schemas")
 }
 
+compose.resources {
+    packageOfResClass = "dev.ghostbyte.nowandagain.generated.resources"
+}
+
 android {
     namespace = "dev.ghostbyte.nowandagain"
     compileSdk = 37

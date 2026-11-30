@@ -35,8 +35,18 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.ghostbyte.nowandagain.data.SettingsRepository
 import dev.ghostbyte.nowandagain.data.ThemeMode
+import dev.ghostbyte.nowandagain.generated.resources.Res
+import dev.ghostbyte.nowandagain.generated.resources.cd_back
+import dev.ghostbyte.nowandagain.generated.resources.section_appearance
+import dev.ghostbyte.nowandagain.generated.resources.section_reminder
+import dev.ghostbyte.nowandagain.generated.resources.setting_reminder
+import dev.ghostbyte.nowandagain.generated.resources.settings_title
+import dev.ghostbyte.nowandagain.generated.resources.theme_dark
+import dev.ghostbyte.nowandagain.generated.resources.theme_light
+import dev.ghostbyte.nowandagain.generated.resources.theme_system
 import dev.ghostbyte.nowandagain.ui.theme.TopBarButton
 import dev.ghostbyte.nowandagain.ui.theme.rememberBackIcon
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun SettingsScreen(
@@ -68,12 +78,12 @@ fun SettingsScreen(
                 TopBarButton(onClick = onBack) {
                     Icon(
                         painter = rememberBackIcon(),
-                        contentDescription = "Back",
+                        contentDescription = stringResource(Res.string.cd_back),
                         modifier = Modifier.size(22.dp),
                     )
                 }
                 Text(
-                    text = "Settings",
+                    text = stringResource(Res.string.settings_title),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
@@ -84,11 +94,11 @@ fun SettingsScreen(
                 )
             }
 
-            SectionLabel("Appearance")
+            SectionLabel(stringResource(Res.string.section_appearance))
             val modes = listOf(
-                ThemeMode.System to "System",
-                ThemeMode.Light to "Light",
-                ThemeMode.Dark to "Dark",
+                ThemeMode.System to stringResource(Res.string.theme_system),
+                ThemeMode.Light to stringResource(Res.string.theme_light),
+                ThemeMode.Dark to stringResource(Res.string.theme_dark),
             )
             SingleChoiceSegmentedButtonRow(
                 Modifier
@@ -111,9 +121,9 @@ fun SettingsScreen(
 
             PlatformLanguageSection()
 
-            SectionLabel("Reminder")
+            SectionLabel(stringResource(Res.string.section_reminder))
             SettingsRow(
-                title = "Daily reminder",
+                title = stringResource(Res.string.setting_reminder),
                 onClick = {
                     settingsRepository.setReminderEnabled(!settings.reminderEnabled)
                 },

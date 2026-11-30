@@ -18,7 +18,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.ghostbyte.nowandagain.generated.resources.Res
+import dev.ghostbyte.nowandagain.generated.resources.cd_open_website
+import dev.ghostbyte.nowandagain.generated.resources.footer_credit
 import dev.ghostbyte.nowandagain.ui.theme.rememberCowIcon
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun AppFooter(modifier: Modifier = Modifier) {
@@ -43,13 +47,13 @@ fun AppFooter(modifier: Modifier = Modifier) {
         val uriHandler = LocalUriHandler.current
 
         Text(
-            "A Ghostbyte Production",
+            stringResource(Res.string.footer_credit),
             style = MaterialTheme.typography.labelSmall,
             letterSpacing = 0.6.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
             modifier = Modifier
                 .clip(MaterialTheme.shapes.small)
-                .clickable(onClickLabel = "Open ghostbyte.dev") {
+                .clickable(onClickLabel = stringResource(Res.string.cd_open_website)) {
                     try {
                         uriHandler.openUri("https://ghostbyte.dev")
                     } catch (_: Exception) {

@@ -13,15 +13,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import dev.ghostbyte.nowandagain.data.AppLanguage
+import dev.ghostbyte.nowandagain.generated.resources.Res
+import dev.ghostbyte.nowandagain.generated.resources.language_system
+import dev.ghostbyte.nowandagain.generated.resources.section_language
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 actual fun PlatformLanguageSection() {
     if (Build.VERSION.SDK_INT >= 33) {
-        SectionLabel("Language")
+        SectionLabel(stringResource(Res.string.section_language))
         val context = LocalContext.current
         var language by remember { mutableStateOf(AppLanguage.current(context)) }
         val options = listOf(
-            null to "System",
+            null to stringResource(Res.string.language_system),
             "en" to "English",
             "de" to "Deutsch",
         )

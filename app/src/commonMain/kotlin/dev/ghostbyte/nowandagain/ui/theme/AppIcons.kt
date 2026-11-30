@@ -2,21 +2,29 @@ package dev.ghostbyte.nowandagain.ui.theme
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.painter.Painter
+import dev.ghostbyte.nowandagain.generated.resources.Res
+import dev.ghostbyte.nowandagain.generated.resources.cow
+import dev.ghostbyte.nowandagain.generated.resources.ic_back
+import dev.ghostbyte.nowandagain.generated.resources.ic_check
+import dev.ghostbyte.nowandagain.generated.resources.ic_close
+import dev.ghostbyte.nowandagain.generated.resources.ic_plus
+import dev.ghostbyte.nowandagain.generated.resources.ic_settings
+import org.jetbrains.compose.resources.painterResource
 
 @Composable
-expect fun rememberCheckIcon(): Painter
+fun rememberCheckIcon(): Painter = painterResource(Res.drawable.ic_check)
 
 @Composable
-expect fun rememberPlusIcon(): Painter
+fun rememberPlusIcon(): Painter = painterResource(Res.drawable.ic_plus)
 
 @Composable
-expect fun rememberSettingsIcon(): Painter
+fun rememberSettingsIcon(): Painter = painterResource(Res.drawable.ic_settings)
 
 @Composable
-expect fun rememberBackIcon(): Painter
+fun rememberBackIcon(): Painter = painterResource(Res.drawable.ic_back)
 
 @Composable
-expect fun rememberCloseIcon(): Painter
+fun rememberCloseIcon(): Painter = painterResource(Res.drawable.ic_close)
 
 @Composable
-expect fun rememberCowIcon(): Painter
+fun rememberCowIcon(): Painter = painterResource(Res.drawable.cow)

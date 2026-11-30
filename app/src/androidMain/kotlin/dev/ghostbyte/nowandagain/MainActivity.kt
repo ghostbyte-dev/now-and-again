@@ -11,12 +11,14 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.work.ExistingWorkPolicy
 import com.russhwolf.settings.SharedPreferencesSettings
 import dev.ghostbyte.nowandagain.data.SettingsRepository
 import dev.ghostbyte.nowandagain.data.ThemeMode
 import dev.ghostbyte.nowandagain.data.getDatabaseBuilder
 import dev.ghostbyte.nowandagain.data.getRoomDatabase
 import dev.ghostbyte.nowandagain.notifications.Notifications
+import dev.ghostbyte.nowandagain.notifications.ReminderScheduler
 import dev.ghostbyte.nowandagain.ui.AppNavigation
 import dev.ghostbyte.nowandagain.ui.theme.NowAndAgainTheme
 import dev.ghostbyte.nowandagain.widget.NextTasksWidget
@@ -62,6 +64,9 @@ class MainActivity : ComponentActivity() {
                     database = database,
                     settingsRepository = settingsRepo,
                     onTaskChanged = { NextTasksWidget.refresh(applicationContext) },
+                    onReminderTimeChanged = { _, _ ->
+                        ReminderScheduler.schedule(applicationContext, ExistingWorkPolicy.REPLACE)
+                    },
                 )
             }
         }

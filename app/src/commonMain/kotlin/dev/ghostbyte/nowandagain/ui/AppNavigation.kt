@@ -26,6 +26,7 @@ fun AppNavigation(
     database: AppDatabase,
     settingsRepository: SettingsRepository,
     onTaskChanged: (suspend () -> Unit)? = null,
+    onReminderTimeChanged: ((Int, Int) -> Unit)? = null,
 ) {
     val nav = rememberNavController()
     Surface(
@@ -52,6 +53,7 @@ fun AppNavigation(
                 SettingsScreen(
                     settingsRepository = settingsRepository,
                     onBack = { nav.popBackStack() },
+                    onReminderTimeChanged = onReminderTimeChanged,
                 )
             }
         }

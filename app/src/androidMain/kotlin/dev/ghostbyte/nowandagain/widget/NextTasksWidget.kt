@@ -140,6 +140,7 @@ private fun WidgetContent(tasks: List<Task>, tick: Long) {
     Box(
         modifier = GlanceModifier.fillMaxSize().appWidgetBackground()
             .background(GlanceTheme.colors.widgetBackground).cornerRadius(16.dp)
+            .clickable(actionStartActivity<MainActivity>())
             .padding(horizontal = 8.dp, vertical = 4.dp),
     ) {
         if (items.isEmpty()) {
@@ -154,7 +155,7 @@ private fun WidgetContent(tasks: List<Task>, tick: Long) {
                 )
             }
         } else {
-            LazyColumn(GlanceModifier.fillMaxSize()) {
+            LazyColumn(GlanceModifier.fillMaxWidth()) {
                 itemsIndexed(items, itemId = { _, task -> task.id }) { index, task ->
                     Column(GlanceModifier.fillMaxWidth()) {
                         if (index > 0) {

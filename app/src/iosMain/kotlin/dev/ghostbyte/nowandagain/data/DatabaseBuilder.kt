@@ -16,8 +16,9 @@ fun getDatabaseBuilder(): RoomDatabase.Builder<AppDatabase> {
         create = true,
         error = null,
     )
-    val dbFilePath = documentDirectory?.path + "/nowandagain.db"
+    val dbFilePath = (documentDirectory?.path ?: "") + "/nowandagain.db"
     return Room.databaseBuilder<AppDatabase>(
         name = dbFilePath,
+        factory = { AppDatabaseConstructor.initialize() },
     )
 }

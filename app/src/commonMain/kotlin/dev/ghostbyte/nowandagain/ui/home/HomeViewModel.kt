@@ -32,7 +32,7 @@ data class TaskItem(
 
 data class HomeUiState(
     val items: List<TaskItem> = emptyList(),
-    val loading: Boolean = true,
+    val loading: Boolean = false,
 )
 
 class HomeViewModel(
@@ -56,7 +56,7 @@ class HomeViewModel(
                 .map { TaskItem(it, it.daysLeft(day), it.progress(now), it.status(day)) }
                 .sortedWith(compareBy({ it.daysLeft }, { -it.progress }))
             HomeUiState(items = items, loading = false)
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState(loading = false))
 
     fun addTask(name: String, intervalDays: Int) {
         viewModelScope.launch { repo.add(name, intervalDays) }

@@ -52,11 +52,11 @@ object Notifications {
         if (tasks.size == 1) {
             val task = tasks.first()
             builder.setContentTitle(task.name)
-                .setContentText(task.dueLabel(today))
+                .setContentText(task.dueLabel(context.resources, today))
         } else {
             val inbox = NotificationCompat.InboxStyle()
             tasks.take(MAX_LINES)
-                .forEach { inbox.addLine("${it.name} · ${it.dueLabel(today)}") }
+                .forEach { inbox.addLine("${it.name} · ${it.dueLabel(context.resources, today)}") }
             if (tasks.size > MAX_LINES) {
                 inbox.setSummaryText(
                     context.getString(

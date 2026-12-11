@@ -732,6 +732,29 @@ private fun SheetContent(
                     .fillMaxWidth()
                     .focusRequester(focusRequester),
             )
+            if (initial == null) {
+                Spacer(Modifier.height(12.dp))
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    TaskIdeas.all.forEach { idea ->
+                        val ideaName = stringResource(idea.nameRes)
+                        val isSelected = name == ideaName
+                        FilterChip(
+                            selected = isSelected,
+                            onClick = {
+                                onNameChange(ideaName)
+                                onDaysChange(idea.defaultIntervalDays)
+                            },
+                            label = { Text(ideaName) },
+                            shape = MaterialTheme.shapes.small,
+                        )
+                    }
+                }
+            }
             Spacer(Modifier.height(24.dp))
             IntervalPicker(days = days, onChange = { onDaysChange(it.coerceIn(1, MAX_INTERVAL)) })
 

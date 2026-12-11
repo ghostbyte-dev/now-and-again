@@ -468,23 +468,9 @@ private fun EmptyState(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(12.dp))
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                val featuredIdeas = remember { TaskIdeas.all.take(12) }
-                featuredIdeas.forEach { idea ->
-                    val ideaName = stringResource(idea.nameRes)
-                    FilterChip(
-                        selected = false,
-                        onClick = { onSelectIdea(ideaName, idea.defaultIntervalDays) },
-                        label = { Text("$ideaName • ${idea.defaultIntervalDays}d") },
-                        shape = MaterialTheme.shapes.small,
-                    )
-                }
-            }
+            TaskIdeaRow(
+                onSelectIdea = onSelectIdea,
+            )
 
             Spacer(Modifier.height(32.dp))
             Button(
@@ -493,6 +479,32 @@ private fun EmptyState(
                 modifier = Modifier.fillMaxWidth(),
                 contentPadding = PaddingValues(horizontal = 28.dp, vertical = 16.dp),
             ) { Text(stringResource(Res.string.empty_action)) }
+        }
+    }
+}
+
+@Composable
+private fun TaskIdeaRow(
+    onSelectIdea: (String, Int) -> Unit,
+    modifier: Modifier = Modifier,
+    selectedName: String? = null,
+) {
+    val featuredIdeas = remember { TaskIdeas.all.take(12) }
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        featuredIdeas.forEach { idea ->
+            val ideaName = stringResource(idea.nameRes)
+            val isSelected = selectedName == ideaName
+            FilterChip(
+                selected = isSelected,
+                onClick = { onSelectIdea(ideaName, idea.defaultIntervalDays) },
+                label = { Text("$ideaName • ${idea.defaultIntervalDays}d") },
+                shape = MaterialTheme.shapes.small,
+            )
         }
     }
 }
@@ -781,26 +793,13 @@ private fun SheetContent(
             )
             if (initial == null) {
                 Spacer(Modifier.height(12.dp))
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    TaskIdeas.all.forEach { idea ->
-                        val ideaName = stringResource(idea.nameRes)
-                        val isSelected = name == ideaName
-                        FilterChip(
-                            selected = isSelected,
-                            onClick = {
-                                onNameChange(ideaName)
-                                onDaysChange(idea.defaultIntervalDays)
-                            },
-                            label = { Text(ideaName) },
-                            shape = MaterialTheme.shapes.small,
-                        )
-                    }
-                }
+                TaskIdeaRow(
+                    selectedName = name,
+                    onSelectIdea = { ideaName, defaultDays ->
+                        onNameChange(ideaName)
+                        onDaysChange(defaultDays)
+                    },
+                )
             }
             Spacer(Modifier.height(24.dp))
             IntervalPicker(days = days, onChange = { onDaysChange(it.coerceIn(1, MAX_INTERVAL)) })

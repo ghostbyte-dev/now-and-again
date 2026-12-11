@@ -115,7 +115,6 @@ import dev.ghostbyte.nowandagain.generated.resources.cd_done_today
 import dev.ghostbyte.nowandagain.generated.resources.cd_mark_done
 import dev.ghostbyte.nowandagain.generated.resources.empty_action
 import dev.ghostbyte.nowandagain.generated.resources.empty_body
-import dev.ghostbyte.nowandagain.generated.resources.empty_sample_name
 import dev.ghostbyte.nowandagain.generated.resources.empty_suggestions_title
 import dev.ghostbyte.nowandagain.generated.resources.empty_title
 import dev.ghostbyte.nowandagain.generated.resources.idea_change_bedsheets
@@ -455,8 +454,6 @@ private fun EmptyState(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.Start,
         ) {
-            SampleTask()
-            Spacer(Modifier.height(32.dp))
             Text(
                 stringResource(Res.string.empty_title),
                 style = MaterialTheme.typography.headlineMedium,
@@ -513,75 +510,6 @@ private fun TaskIdeaRow(
                 onClick = { onSelectIdea(ideaName, idea.defaultIntervalDays) },
                 label = { Text("$ideaName • ${idea.defaultIntervalDays}d") },
                 shape = MaterialTheme.shapes.small,
-            )
-        }
-    }
-}
-
-@Composable
-private fun SampleTask() {
-    val sampleName = stringResource(Res.string.empty_sample_name)
-    val sample = remember(sampleName) {
-        val today = currentLocalDate()
-        val yesterday = LocalDate.fromEpochDays(today.toEpochDays() - 1)
-        Task(name = sampleName, intervalDays = 3, createdDate = yesterday, lastDoneDate = yesterday)
-    }
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clearAndSetSemantics {}
-            .padding(vertical = 12.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    sample.name,
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                )
-                Text(
-                    sample.dueLabelComposable(),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Spacer(Modifier.width(16.dp))
-            FilledIconButton(
-                onClick = {},
-                enabled = false,
-                modifier = Modifier.size(44.dp),
-                shape = RoundedCornerShape(10.dp),
-            ) {
-                Icon(
-                    painter = rememberCheckIcon(),
-                    contentDescription = null,
-                    modifier = Modifier.size(24.dp),
-                )
-            }
-        }
-        Spacer(Modifier.height(12.dp))
-
-        SegmentedProgressBar(
-            progress = 1f / 3f,
-            days = 3,
-            color = MaterialTheme.colorScheme.primary,
-        )
-
-        Spacer(Modifier.height(8.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Text(
-                sample.lastDoneLabelComposable(),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(
-                sample.intervalLabelComposable(),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }

@@ -28,9 +28,8 @@
 
     <string name="empty_title">Erledigt? Dann startet die Uhr neu.</string>
     <string name="empty_body">Lege die längste Pause fest, die für dich in Ordnung ist. Tippe auf den Haken, sobald du es getan hast. Früher ist immer okay.</string>
-    <string name="empty_sample_name">Spazieren gehen</string>
     <string name="empty_action">Erste Aufgabe hinzufügen</string>
-    <string name="empty_suggestions_title">Oder starte mit einem Beispiel:</string>
+    <string name="empty_suggestions_title">Beliebte Beispiele zum Starten:</string>
 
     <string name="channel_name">Tägliche Erinnerung</string>
     <string name="channel_description">Eine Morgenübersicht der fälligen Aufgaben</string>

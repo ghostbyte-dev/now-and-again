@@ -2,8 +2,6 @@ package dev.ghostbyte.nowandagain.domain
 
 import android.content.res.Resources
 import android.text.format.DateFormat
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
 import dev.ghostbyte.nowandagain.R
 import dev.ghostbyte.nowandagain.data.Task
 import dev.ghostbyte.nowandagain.data.currentLocalDate
@@ -23,19 +21,7 @@ actual fun Task.dueLabel(today: LocalDate): String {
     }
 }
 
-@Composable
-actual fun Task.dueLabelComposable(today: LocalDate): String {
-    val resources = LocalContext.current.resources
-    return dueLabel(resources, today)
-}
-
 actual fun Task.intervalLabel(): String = "At least every $intervalDays days"
-
-@Composable
-actual fun Task.intervalLabelComposable(): String {
-    val resources = LocalContext.current.resources
-    return intervalLabel(resources)
-}
 
 actual fun Task.lastDoneLabel(today: LocalDate): String {
     val done = lastDoneDate ?: return "Not done yet"
@@ -45,12 +31,6 @@ actual fun Task.lastDoneLabel(today: LocalDate): String {
         ago == 1L -> "Done yesterday"
         else -> "Done $ago days ago"
     }
-}
-
-@Composable
-actual fun Task.lastDoneLabelComposable(today: LocalDate): String {
-    val resources = LocalContext.current.resources
-    return lastDoneLabel(resources, today)
 }
 
 fun Task.dueLabel(resources: Resources, today: LocalDate = currentLocalDate()): String {

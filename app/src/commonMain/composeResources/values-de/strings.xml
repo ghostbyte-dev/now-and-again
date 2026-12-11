@@ -31,6 +31,42 @@
     <string name="empty_action">Erste Aufgabe hinzufügen</string>
     <string name="empty_suggestions_title">Beliebte Beispiele zum Starten:</string>
 
+    <!-- Task labels -->
+    <string name="overdue_one_day">1 Tag überfällig</string>
+    <string name="overdue_days">%1$d Tage überfällig</string>
+    <string name="due_today">Heute fällig</string>
+    <string name="until_tomorrow">Bis morgen</string>
+    <string name="until_date">Bis %1$s</string>
+    <string name="interval_every_day">Mindestens jeden Tag</string>
+    <string name="interval_every_week">Mindestens jede Woche</string>
+    <string name="interval_every_weeks">Mindestens alle %1$d Wochen</string>
+    <string name="interval_every_days">Mindestens alle %1$d Tage</string>
+    <string name="last_done_today">Heute erledigt</string>
+    <string name="last_done_yesterday">Gestern erledigt</string>
+    <string name="last_done_days_ago">Vor %1$d Tagen erledigt</string>
+
+    <!-- Days & Months -->
+    <string name="day_monday">Montag</string>
+    <string name="day_tuesday">Dienstag</string>
+    <string name="day_wednesday">Mittwoch</string>
+    <string name="day_thursday">Donnerstag</string>
+    <string name="day_friday">Freitag</string>
+    <string name="day_saturday">Samstag</string>
+    <string name="day_sunday">Sonntag</string>
+
+    <string name="month_jan">Jan.</string>
+    <string name="month_feb">Feb.</string>
+    <string name="month_mar">März</string>
+    <string name="month_apr">Apr.</string>
+    <string name="month_may">Mai</string>
+    <string name="month_jun">Juni</string>
+    <string name="month_jul">Juli</string>
+    <string name="month_aug">Aug.</string>
+    <string name="month_sep">Sept.</string>
+    <string name="month_oct">Okt.</string>
+    <string name="month_nov">Nov.</string>
+    <string name="month_dec">Dez.</string>
+
     <string name="channel_name">Tägliche Erinnerung</string>
     <string name="channel_description">Eine Morgenübersicht der fälligen Aufgaben</string>
     <string name="notification_title_many">%1$d Aufgaben sind heute dran</string>

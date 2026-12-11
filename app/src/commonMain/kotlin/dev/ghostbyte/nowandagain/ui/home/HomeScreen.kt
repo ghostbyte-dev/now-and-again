@@ -474,7 +474,7 @@ private fun EmptyState(
                     .horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                val featuredIdeas = remember { TaskIdeas.all.take(9) }
+                val featuredIdeas = remember { TaskIdeas.all.take(12) }
                 featuredIdeas.forEach { idea ->
                     val ideaName = stringResource(idea.nameRes)
                     FilterChip(

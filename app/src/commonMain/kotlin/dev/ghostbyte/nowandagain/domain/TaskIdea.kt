@@ -40,45 +40,34 @@ data class TaskIdea(
 
 object TaskIdeas {
     val all: List<TaskIdea> = listOf(
-        // Social
-        TaskIdea(Res.string.idea_call_parents, 7),
-        TaskIdea(Res.string.idea_catch_up_friend, 14),
-        TaskIdea(Res.string.idea_meet_for_coffee, 14),
-        TaskIdea(Res.string.idea_cook_nice_meal, 7),
-        TaskIdea(Res.string.idea_organize_game_night, 30),
-
-        // Personal & Home
         TaskIdea(Res.string.idea_water_plants, 4),
+        TaskIdea(Res.string.idea_call_parents, 7),
+        TaskIdea(Res.string.idea_catch_up_friend, 5),
+        TaskIdea(Res.string.idea_go_for_workout, 3),
         TaskIdea(Res.string.idea_change_bedsheets, 14),
-        TaskIdea(Res.string.idea_nature_walk, 7),
-        TaskIdea(Res.string.idea_screen_free_evening, 7),
-
-        // Chores & Maintenance
-        TaskIdea(Res.string.idea_vacuum_floors, 7),
+        TaskIdea(Res.string.idea_meet_for_coffee, 14),
         TaskIdea(Res.string.idea_clean_bathroom, 7),
+        TaskIdea(Res.string.idea_cook_nice_meal, 7),
+        TaskIdea(Res.string.idea_nature_walk, 7),
         TaskIdea(Res.string.idea_descale_coffee, 30),
+        TaskIdea(Res.string.idea_screen_free_evening, 7),
+        TaskIdea(Res.string.idea_organize_game_night, 30),
+        TaskIdea(Res.string.idea_clean_phone, 7),
+        TaskIdea(Res.string.idea_vacuum_floors, 7),
         TaskIdea(Res.string.idea_deep_clean_fridge, 30),
         TaskIdea(Res.string.idea_clean_dishwasher, 30),
+        TaskIdea(Res.string.idea_stretch_mobility, 2),
+        TaskIdea(Res.string.idea_haircut, 40),
+        TaskIdea(Res.string.idea_replace_toothbrush, 90),
+        TaskIdea(Res.string.idea_clean_keyboard, 14),
+        TaskIdea(Res.string.idea_backup_photos, 30),
         TaskIdea(Res.string.idea_clean_oven, 60),
         TaskIdea(Res.string.idea_wash_windows, 90),
         TaskIdea(Res.string.idea_flip_mattress, 180),
-
-        // Health
-        TaskIdea(Res.string.idea_stretch_mobility, 2),
-        TaskIdea(Res.string.idea_go_for_workout, 3),
-        TaskIdea(Res.string.idea_haircut, 40),
-        TaskIdea(Res.string.idea_replace_toothbrush, 90),
-
-        // Vehicle
         TaskIdea(Res.string.idea_check_bike, 14),
         TaskIdea(Res.string.idea_wash_car, 21),
         TaskIdea(Res.string.idea_check_car_fluids, 30),
         TaskIdea(Res.string.idea_vacuum_car, 30),
-
-        // Tech & Admin
-        TaskIdea(Res.string.idea_clean_phone, 7),
-        TaskIdea(Res.string.idea_clean_keyboard, 14),
-        TaskIdea(Res.string.idea_backup_photos, 30),
         TaskIdea(Res.string.idea_review_subscriptions, 30),
         TaskIdea(Res.string.idea_check_smoke_detectors, 180),
     )

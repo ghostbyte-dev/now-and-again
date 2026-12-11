@@ -67,6 +67,7 @@ compose.resources {
 android {
     namespace = "dev.ghostbyte.nowandagain"
     compileSdk = 37
+    compileSdkMinor = 2
 
     sourceSets["main"].manifest.srcFile("src/main/AndroidManifest.xml")
     sourceSets["main"].res.srcDirs("src/main/res")

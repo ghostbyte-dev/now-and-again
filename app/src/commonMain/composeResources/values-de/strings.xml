@@ -79,4 +79,53 @@
 
     <string name="section_language">Sprache</string>
     <string name="language_system">System</string>
+
+    <!-- Task Ideas -->
+    <string name="ideas_title">Aufgaben-Ideen</string>
+    <string name="ideas_search_hint">Ideen suchen…</string>
+    <string name="ideas_category_all">Alle</string>
+    <string name="ideas_browse_action">Ideen durchsuchen</string>
+
+    <!-- Task Ideas Categories -->
+    <string name="idea_category_home">Haushalt &amp; Pflege</string>
+    <string name="idea_category_social">Familie &amp; Freunde</string>
+    <string name="idea_category_health">Gesundheit &amp; Sport</string>
+    <string name="idea_category_maintenance">Auto &amp; Wartung</string>
+    <string name="idea_category_tech">Technik &amp; Finanzen</string>
+
+    <!-- Task Ideas Items -->
+    <string name="idea_water_plants">Zimmerpflanzen gießen</string>
+    <string name="idea_vacuum_floors">Boden staubsaugen &amp; wischen</string>
+    <string name="idea_clean_bathroom">Badezimmer putzen</string>
+    <string name="idea_change_bedsheets">Bettwäsche wechseln</string>
+    <string name="idea_descale_coffee">Kaffeemaschine entkalken</string>
+    <string name="idea_deep_clean_fridge">Kühlschrank auswischen</string>
+    <string name="idea_clean_dishwasher">Spülmaschinenfilter reinigen</string>
+    <string name="idea_clean_oven">Ofen &amp; Mikrowelle reinigen</string>
+    <string name="idea_wash_windows">Fenster putzen</string>
+    <string name="idea_flip_mattress">Matratze wenden</string>
+
+    <string name="idea_call_parents">Eltern oder Familie anrufen</string>
+    <string name="idea_catch_up_friend">Mit Freunden treffen oder telefonieren</string>
+    <string name="idea_plan_date_night">Date-Night planen</string>
+    <string name="idea_reach_out_old_friend">Alten Bekannten schreiben</string>
+    <string name="idea_organize_game_night">Spieleabend organisieren</string>
+
+    <string name="idea_stretch_mobility">Dehnen &amp; Mobility</string>
+    <string name="idea_go_for_workout">Laufen oder Sport machen</string>
+    <string name="idea_nature_walk">Langen Spaziergang machen</string>
+    <string name="idea_screen_free_evening">Bildschirmfreien Abend machen</string>
+    <string name="idea_haircut">Haare schneiden lassen</string>
+    <string name="idea_replace_toothbrush">Zahnbürstenkopf wechseln</string>
+
+    <string name="idea_check_bike">Fahrradkette &amp; Luftdruck prüfen</string>
+    <string name="idea_wash_car">Auto waschen</string>
+    <string name="idea_check_car_fluids">Reifendruck &amp; Ölstand beim Auto prüfen</string>
+    <string name="idea_vacuum_car">Auto innen aussaugen</string>
+
+    <string name="idea_clean_phone">Handy &amp; Hülle reinigen</string>
+    <string name="idea_clean_keyboard">Tastatur &amp; Bildschirm reinigen</string>
+    <string name="idea_backup_photos">Fotos &amp; Handy sichern</string>
+    <string name="idea_review_subscriptions">Abo-Ausgaben prüfen</string>
+    <string name="idea_check_smoke_detectors">Rauchmelder testen</string>
 </resources>

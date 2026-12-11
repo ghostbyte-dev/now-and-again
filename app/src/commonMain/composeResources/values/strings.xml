@@ -90,4 +90,53 @@
 
     <string name="section_language">Language</string>
     <string name="language_system">System</string>
+
+    <!-- Task Ideas -->
+    <string name="ideas_title">Task Ideas</string>
+    <string name="ideas_search_hint">Search ideas…</string>
+    <string name="ideas_category_all">All</string>
+    <string name="ideas_browse_action">Browse ideas</string>
+
+    <!-- Task Ideas Categories -->
+    <string name="idea_category_home">Home &amp; Chores</string>
+    <string name="idea_category_social">Social &amp; Relationships</string>
+    <string name="idea_category_health">Health &amp; Self-Care</string>
+    <string name="idea_category_maintenance">Vehicle &amp; Maintenance</string>
+    <string name="idea_category_tech">Tech &amp; Admin</string>
+
+    <!-- Task Ideas Items -->
+    <string name="idea_water_plants">Water house plants</string>
+    <string name="idea_vacuum_floors">Vacuum &amp; mop floors</string>
+    <string name="idea_clean_bathroom">Clean bathroom</string>
+    <string name="idea_change_bedsheets">Change bedsheets</string>
+    <string name="idea_descale_coffee">Descale coffee machine</string>
+    <string name="idea_deep_clean_fridge">Deep clean fridge</string>
+    <string name="idea_clean_dishwasher">Clean dishwasher filter</string>
+    <string name="idea_clean_oven">Clean oven &amp; microwave</string>
+    <string name="idea_wash_windows">Wash windows</string>
+    <string name="idea_flip_mattress">Flip / rotate mattress</string>
+
+    <string name="idea_call_parents">Call parents or family</string>
+    <string name="idea_catch_up_friend">Catch up with a friend</string>
+    <string name="idea_plan_date_night">Plan a date night</string>
+    <string name="idea_reach_out_old_friend">Reach out to an old friend</string>
+    <string name="idea_organize_game_night">Organize a game night</string>
+
+    <string name="idea_stretch_mobility">Stretch / mobility routine</string>
+    <string name="idea_go_for_workout">Go for a run or workout</string>
+    <string name="idea_nature_walk">Go for a long walk</string>
+    <string name="idea_screen_free_evening">Take a screen-free evening</string>
+    <string name="idea_haircut">Get a haircut</string>
+    <string name="idea_replace_toothbrush">Replace toothbrush head</string>
+
+    <string name="idea_check_bike">Check bike chain &amp; tires</string>
+    <string name="idea_wash_car">Wash car</string>
+    <string name="idea_check_car_fluids">Check car tire pressure &amp; oil</string>
+    <string name="idea_vacuum_car">Vacuum car interior</string>
+
+    <string name="idea_clean_phone">Clean phone screen &amp; case</string>
+    <string name="idea_clean_keyboard">Clean keyboard &amp; monitor</string>
+    <string name="idea_backup_photos">Back up photos &amp; phone</string>
+    <string name="idea_review_subscriptions">Review monthly subscriptions</string>
+    <string name="idea_check_smoke_detectors">Check smoke detectors</string>
 </resources>

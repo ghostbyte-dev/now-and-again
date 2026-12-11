@@ -489,7 +489,7 @@ private fun TaskIdeaRow(
     modifier: Modifier = Modifier,
     selectedName: String? = null,
 ) {
-    val featuredIdeas = remember { TaskIdeas.all.take(12) }
+    val featuredIdeas = remember { TaskIdeas.all.take(18) }
     Row(
         modifier = modifier
             .fillMaxWidth()

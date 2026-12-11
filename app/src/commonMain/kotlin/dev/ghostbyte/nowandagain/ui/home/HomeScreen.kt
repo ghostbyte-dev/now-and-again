@@ -135,6 +135,7 @@ import dev.ghostbyte.nowandagain.generated.resources.snackbar_task_done
 import dev.ghostbyte.nowandagain.generated.resources.unit_days
 import dev.ghostbyte.nowandagain.ui.components.AppFooter
 import dev.ghostbyte.nowandagain.ui.components.ListDivider
+import dev.ghostbyte.nowandagain.ui.components.ParticleBurstBox
 import dev.ghostbyte.nowandagain.ui.theme.AddTaskButton
 import dev.ghostbyte.nowandagain.ui.theme.SettingsButton
 import dev.ghostbyte.nowandagain.ui.theme.barColor
@@ -379,27 +380,35 @@ private fun TaskListItem(
             Spacer(Modifier.width(16.dp))
 
             val doneToday = item.status == TaskStatus.DoneToday
+            var burstTrigger by remember { mutableIntStateOf(0) }
 
-            if (doneToday) {
-                Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
-                    Icon(
-                        painter = rememberCheckIcon(),
-                        contentDescription = stringResource(Res.string.cd_done_today),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(24.dp),
-                    )
-                }
-            } else {
-                FilledIconButton(
-                    onClick = onDone,
-                    modifier = Modifier.size(44.dp),
-                    shape = RoundedCornerShape(10.dp),
-                ) {
-                    Icon(
-                        painter = rememberCheckIcon(),
-                        contentDescription = stringResource(Res.string.cd_mark_done, item.task.name),
-                        modifier = Modifier.size(24.dp),
-                    )
+            ParticleBurstBox(
+                trigger = burstTrigger,
+            ) {
+                if (doneToday) {
+                    Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
+                        Icon(
+                            painter = rememberCheckIcon(),
+                            contentDescription = stringResource(Res.string.cd_done_today),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(24.dp),
+                        )
+                    }
+                } else {
+                    FilledIconButton(
+                        onClick = {
+                            burstTrigger++
+                            onDone()
+                        },
+                        modifier = Modifier.size(44.dp),
+                        shape = RoundedCornerShape(10.dp),
+                    ) {
+                        Icon(
+                            painter = rememberCheckIcon(),
+                            contentDescription = stringResource(Res.string.cd_mark_done, item.task.name),
+                            modifier = Modifier.size(24.dp),
+                        )
+                    }
                 }
             }
         }

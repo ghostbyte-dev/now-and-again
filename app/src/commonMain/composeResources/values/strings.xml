@@ -33,6 +33,7 @@
     <string name="empty_body">Choose the longest break you're okay with. Tap the check whenever you've done it. Doing it earlier is always fine.</string>
     <string name="empty_action">Add your first task</string>
     <string name="empty_sample_name">Go for a walk</string>
+    <string name="empty_suggestions_title">Or start with an example:</string>
 
     <!-- Footer -->
     <string name="footer_credit" translatable="false">A Ghostbyte Production</string>
@@ -94,15 +95,7 @@
     <!-- Task Ideas -->
     <string name="ideas_title">Task Ideas</string>
     <string name="ideas_search_hint">Search ideas…</string>
-    <string name="ideas_category_all">All</string>
     <string name="ideas_browse_action">Browse ideas</string>
-
-    <!-- Task Ideas Categories -->
-    <string name="idea_category_home">Home &amp; Chores</string>
-    <string name="idea_category_social">Social &amp; Relationships</string>
-    <string name="idea_category_health">Health &amp; Self-Care</string>
-    <string name="idea_category_maintenance">Vehicle &amp; Maintenance</string>
-    <string name="idea_category_tech">Tech &amp; Admin</string>
 
     <!-- Task Ideas Items -->
     <string name="idea_water_plants">Water house plants</string>
@@ -118,8 +111,8 @@
 
     <string name="idea_call_parents">Call parents or family</string>
     <string name="idea_catch_up_friend">Catch up with a friend</string>
-    <string name="idea_plan_date_night">Plan a date night</string>
-    <string name="idea_reach_out_old_friend">Reach out to an old friend</string>
+    <string name="idea_meet_for_coffee">Meet for coffee</string>
+    <string name="idea_cook_nice_meal">Cook a nice meal</string>
     <string name="idea_organize_game_night">Organize a game night</string>
 
     <string name="idea_stretch_mobility">Stretch / mobility routine</string>

@@ -28,6 +28,7 @@
     <string name="empty_body">Lege die längste Pause fest, die für dich in Ordnung ist. Tippe auf den Haken, sobald du es getan hast. Früher ist immer okay.</string>
     <string name="empty_sample_name">Spazieren gehen</string>
     <string name="empty_action">Erste Aufgabe hinzufügen</string>
+    <string name="empty_suggestions_title">Oder starte mit einem Beispiel:</string>
 
     <string name="overdue_one_day">1 Tag überfällig</string>
     <string name="overdue_days">%1$d Tage überfällig</string>
@@ -83,15 +84,7 @@
     <!-- Task Ideas -->
     <string name="ideas_title">Aufgaben-Ideen</string>
     <string name="ideas_search_hint">Ideen suchen…</string>
-    <string name="ideas_category_all">Alle</string>
     <string name="ideas_browse_action">Ideen durchsuchen</string>
-
-    <!-- Task Ideas Categories -->
-    <string name="idea_category_home">Haushalt &amp; Pflege</string>
-    <string name="idea_category_social">Familie &amp; Freunde</string>
-    <string name="idea_category_health">Gesundheit &amp; Sport</string>
-    <string name="idea_category_maintenance">Auto &amp; Wartung</string>
-    <string name="idea_category_tech">Technik &amp; Finanzen</string>
 
     <!-- Task Ideas Items -->
     <string name="idea_water_plants">Zimmerpflanzen gießen</string>
@@ -107,8 +100,8 @@
 
     <string name="idea_call_parents">Eltern oder Familie anrufen</string>
     <string name="idea_catch_up_friend">Mit Freunden treffen oder telefonieren</string>
-    <string name="idea_plan_date_night">Date-Night planen</string>
-    <string name="idea_reach_out_old_friend">Alten Bekannten schreiben</string>
+    <string name="idea_meet_for_coffee">Kaffee trinken gehen</string>
+    <string name="idea_cook_nice_meal">Etwas Leckeres kochen</string>
     <string name="idea_organize_game_night">Spieleabend organisieren</string>
 
     <string name="idea_stretch_mobility">Dehnen &amp; Mobility</string>

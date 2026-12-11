@@ -116,7 +116,12 @@ import dev.ghostbyte.nowandagain.generated.resources.cd_mark_done
 import dev.ghostbyte.nowandagain.generated.resources.empty_action
 import dev.ghostbyte.nowandagain.generated.resources.empty_body
 import dev.ghostbyte.nowandagain.generated.resources.empty_sample_name
+import dev.ghostbyte.nowandagain.generated.resources.empty_suggestions_title
 import dev.ghostbyte.nowandagain.generated.resources.empty_title
+import dev.ghostbyte.nowandagain.generated.resources.idea_change_bedsheets
+import dev.ghostbyte.nowandagain.generated.resources.idea_nature_walk
+import dev.ghostbyte.nowandagain.generated.resources.idea_screen_free_evening
+import dev.ghostbyte.nowandagain.generated.resources.idea_water_plants
 import dev.ghostbyte.nowandagain.generated.resources.field_last_done
 import dev.ghostbyte.nowandagain.generated.resources.field_task
 import dev.ghostbyte.nowandagain.generated.resources.last_done_never
@@ -142,7 +147,10 @@ import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
 private sealed interface SheetMode {
-    data object Add : SheetMode
+    data class Add(
+        val initialName: String = "",
+        val initialIntervalDays: Int = 3,
+    ) : SheetMode
     data class Edit(val task: Task) : SheetMode
 }
 
@@ -182,7 +190,10 @@ fun HomeScreen(
                     state.loading -> Unit
                     state.items.isEmpty() -> EmptyState(
                         modifier = Modifier.padding(padding),
-                        onAdd = { sheetMode = SheetMode.Add },
+                        onAdd = { sheetMode = SheetMode.Add() },
+                        onSelectIdea = { name, days ->
+                            sheetMode = SheetMode.Add(initialName = name, initialIntervalDays = days)
+                        },
                     )
 
                     else -> {
@@ -291,7 +302,7 @@ fun HomeScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        AddTaskButton(onClick = { sheetMode = SheetMode.Add })
+                        AddTaskButton(onClick = { sheetMode = SheetMode.Add() })
                         SettingsButton(onClick = onOpenSettings)
                     }
                 }
@@ -300,8 +311,11 @@ fun HomeScreen(
 
         sheetMode?.let { mode ->
             val editing = (mode as? SheetMode.Edit)?.task
+            val adding = mode as? SheetMode.Add
             TaskSheet(
                 initial = editing,
+                initialName = adding?.initialName ?: "",
+                initialIntervalDays = adding?.initialIntervalDays ?: 3,
                 onDismiss = { sheetMode = null },
                 onSave = { name, days, lastDone ->
                     if (editing == null) {
@@ -417,7 +431,11 @@ private fun TaskListItem(
 }
 
 @Composable
-private fun EmptyState(onAdd: () -> Unit, modifier: Modifier = Modifier) {
+private fun EmptyState(
+    onAdd: () -> Unit,
+    onSelectIdea: (String, Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     BoxWithConstraints(modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
@@ -429,7 +447,7 @@ private fun EmptyState(onAdd: () -> Unit, modifier: Modifier = Modifier) {
             horizontalAlignment = Alignment.Start,
         ) {
             SampleTask()
-            Spacer(Modifier.height(40.dp))
+            Spacer(Modifier.height(32.dp))
             Text(
                 stringResource(Res.string.empty_title),
                 style = MaterialTheme.typography.headlineMedium,
@@ -441,6 +459,33 @@ private fun EmptyState(onAdd: () -> Unit, modifier: Modifier = Modifier) {
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+
+            Spacer(Modifier.height(28.dp))
+            Text(
+                stringResource(Res.string.empty_suggestions_title),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(12.dp))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                val featuredIdeas = remember { TaskIdeas.all.take(9) }
+                featuredIdeas.forEach { idea ->
+                    val ideaName = stringResource(idea.nameRes)
+                    FilterChip(
+                        selected = false,
+                        onClick = { onSelectIdea(ideaName, idea.defaultIntervalDays) },
+                        label = { Text("$ideaName • ${idea.defaultIntervalDays}d") },
+                        shape = MaterialTheme.shapes.small,
+                    )
+                }
+            }
+
             Spacer(Modifier.height(32.dp))
             Button(
                 onClick = onAdd,
@@ -524,12 +569,14 @@ private fun SampleTask() {
 @Composable
 private fun TaskSheet(
     initial: Task?,
+    initialName: String = "",
+    initialIntervalDays: Int = 3,
     onDismiss: () -> Unit,
     onSave: (String, Int, LocalDate?) -> Unit,
     onDelete: (() -> Unit)?,
 ) {
-    var name by remember { mutableStateOf(initial?.name ?: "") }
-    var days by remember { mutableIntStateOf(initial?.intervalDays ?: 3) }
+    var name by remember { mutableStateOf(initial?.name ?: initialName) }
+    var days by remember { mutableIntStateOf(initial?.intervalDays ?: initialIntervalDays) }
     var lastDone by remember { mutableStateOf(initial?.lastDoneDate) }
 
     val hasChanges = if (initial == null) {

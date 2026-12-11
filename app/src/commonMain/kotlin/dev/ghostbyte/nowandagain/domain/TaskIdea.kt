@@ -47,11 +47,11 @@ data class TaskIdea(
 
 object TaskIdeas {
     val all: List<TaskIdea> = listOf(
-        TaskIdea(Res.string.idea_water_plants, 4),
         TaskIdea(Res.string.idea_call_parents, 7),
         TaskIdea(Res.string.idea_read_pages, 2),
         TaskIdea(Res.string.idea_catch_up_friend, 5),
         TaskIdea(Res.string.idea_listen_podcast, 3),
+        TaskIdea(Res.string.idea_water_plants, 4),
         TaskIdea(Res.string.idea_go_for_workout, 3),
         TaskIdea(Res.string.idea_take_time_self, 2),
         TaskIdea(Res.string.idea_change_bedsheets, 14),

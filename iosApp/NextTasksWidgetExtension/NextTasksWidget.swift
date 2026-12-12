@@ -53,24 +53,30 @@ struct TaskItem: Identifiable {
 
     func dueLabel(todayEpochDay: Int) -> String {
         let left = daysLeft(todayEpochDay: todayEpochDay)
+        let savedLang = UserDefaults(suiteName: "group.dev.ghostbyte.nowandagain")?.string(forKey: "app_language")
+        let lang = savedLang ?? Locale.current.languageCode ?? "en"
+        let isGerman = lang.starts(with: "de")
+
         if left == -1 {
-            return NSLocalizedString("1 day overdue", comment: "1 day overdue")
+            return isGerman ? "1 Tag überfällig" : "1 day overdue"
         } else if left < -1 {
-            return String(format: NSLocalizedString("%d days overdue", comment: "%d days overdue"), abs(left))
+            return isGerman ? String(format: "%d Tage überfällig", abs(left)) : String(format: "%d days overdue", abs(left))
         } else if left == 0 {
-            return NSLocalizedString("Due today", comment: "Due today")
+            return isGerman ? "Heute fällig" : "Due today"
         } else if left == 1 {
-            return NSLocalizedString("Until tomorrow", comment: "Until tomorrow")
+            return isGerman ? "Bis morgen" : "Until tomorrow"
         } else if left < 7 {
             let dueDate = DateHelper.dateFromEpochDay(dueDateEpochDay)
             let formatter = DateFormatter()
+            formatter.locale = Locale(identifier: isGerman ? "de" : "en")
             formatter.dateFormat = "EEEE"
-            return String(format: NSLocalizedString("Until %@", comment: "Until date"), formatter.string(from: dueDate))
+            return isGerman ? "Bis \(formatter.string(from: dueDate))" : "Until \(formatter.string(from: dueDate))"
         } else {
             let dueDate = DateHelper.dateFromEpochDay(dueDateEpochDay)
             let formatter = DateFormatter()
+            formatter.locale = Locale(identifier: isGerman ? "de" : "en")
             formatter.dateFormat = "d. MMM"
-            return String(format: NSLocalizedString("Until %@", comment: "Until date"), formatter.string(from: dueDate))
+            return isGerman ? "Bis \(formatter.string(from: dueDate))" : "Until \(formatter.string(from: dueDate))"
         }
     }
 }
@@ -319,6 +325,9 @@ struct NextTasksWidgetEntryView: View {
     var body: some View {
         let todayEpochDay = DateHelper.currentEpochDay(for: entry.date)
         let theme = AppThemeMode.current(colorScheme: colorScheme)
+        let savedLang = UserDefaults(suiteName: "group.dev.ghostbyte.nowandagain")?.string(forKey: "app_language")
+        let lang = savedLang ?? Locale.current.languageCode ?? "en"
+        let isGerman = lang.starts(with: "de")
 
         Group {
             if entry.tasks.isEmpty {
@@ -326,7 +335,7 @@ struct NextTasksWidgetEntryView: View {
                     Spacer()
                     HStack {
                         Spacer()
-                        Text("No upcoming tasks")
+                        Text(isGerman ? "Keine anstehenden Aufgaben" : "No upcoming tasks")
                             .font(.subheadline)
                             .foregroundColor(theme.variantTextColor)
                         Spacer()

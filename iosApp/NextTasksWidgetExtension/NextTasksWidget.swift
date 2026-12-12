@@ -229,23 +229,31 @@ struct NextTasksWidgetEntryView: View {
     var body: some View {
         let todayEpochDay = DateHelper.currentEpochDay(for: entry.date)
 
-        ZStack {
-            widgetBackground
+        Group {
             if entry.tasks.isEmpty {
-                Text("No upcoming tasks")
-                    .font(.subheadline)
-                    .foregroundColor(colorScheme == .dark ? Color(white: 0.6) : Color(white: 0.4))
+                VStack {
+                    Spacer()
+                    HStack {
+                        Spacer()
+                        Text("No upcoming tasks")
+                            .font(.subheadline)
+                            .foregroundColor(colorScheme == .dark ? Color(white: 0.6) : Color(white: 0.4))
+                        Spacer()
+                    }
+                    Spacer()
+                }
             } else {
                 switch family {
                 case .systemSmall:
                     if let firstTask = entry.tasks.first {
                         VStack(alignment: .leading, spacing: 6) {
                             TaskRowView(task: firstTask, now: entry.date, todayEpochDay: todayEpochDay)
+                            Spacer(minLength: 0)
                         }
                         .padding(12)
                     }
                 default:
-                    VStack(spacing: 0) {
+                    VStack(alignment: .leading, spacing: 0) {
                         ForEach(Array(entry.tasks.prefix(family == .systemMedium ? 2 : 5).enumerated()), id: \.element.id) { index, task in
                             if index > 0 {
                                 Divider()
@@ -256,9 +264,13 @@ struct NextTasksWidgetEntryView: View {
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 8)
                         }
+                        Spacer(minLength: 0)
                     }
                 }
             }
+        }
+        .containerBackground(for: .widget) {
+            widgetBackground
         }
     }
 

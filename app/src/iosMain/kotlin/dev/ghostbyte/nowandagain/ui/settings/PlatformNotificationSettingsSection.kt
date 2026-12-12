@@ -24,7 +24,7 @@ import dev.ghostbyte.nowandagain.ui.components.ListDivider
 import org.jetbrains.compose.resources.stringResource
 import platform.Foundation.NSURL
 import platform.UIKit.UIApplication
-import platform.UIKit.UIApplicationOpenSettingsURLString
+import platform.UIKit.UIApplicationOpenNotificationSettingsURLString
 import platform.UserNotifications.UNAuthorizationStatusDenied
 import platform.UserNotifications.UNUserNotificationCenter
 
@@ -44,9 +44,9 @@ actual fun PlatformNotificationSettingsSection() {
             modifier = Modifier
                 .fillMaxWidth()
                 .clickable {
-                    val url = NSURL(string = UIApplicationOpenSettingsURLString)
+                    val url = NSURL(string = UIApplicationOpenNotificationSettingsURLString)
                     if (UIApplication.sharedApplication.canOpenURL(url)) {
-                        UIApplication.sharedApplication.openURL(url)
+                        UIApplication.sharedApplication.openURL(url, options = emptyMap<Any?, Any?>(), completionHandler = null)
                     }
                 }
                 .padding(horizontal = 20.dp, vertical = 20.dp),

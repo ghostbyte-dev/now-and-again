@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.graphics.createBitmap
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.longPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.glance.ColorFilter
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
@@ -44,7 +45,6 @@ import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.glance.appwidget.updateAll
 import androidx.glance.background
 import androidx.glance.color.ColorProvider
-import androidx.glance.unit.ColorProvider as GlanceColorProvider
 import androidx.glance.currentState
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
@@ -63,6 +63,7 @@ import androidx.glance.state.PreferencesGlanceStateDefinition
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
+import androidx.glance.unit.ColorProvider as GlanceColorProvider
 import com.russhwolf.settings.SharedPreferencesSettings
 import dev.ghostbyte.nowandagain.MainActivity
 import dev.ghostbyte.nowandagain.R
@@ -108,19 +109,22 @@ class NextTasksWidget : GlanceAppWidget() {
         )
         provideContent {
             val tasks by dao.observeActive().collectAsState(initial = initial)
-            val settings by settingsRepo.settings.collectAsState(initial = settingsRepo.settings.value)
-            val tick = currentState<Preferences>()[TickKey] ?: 0L
+            val prefs = currentState<Preferences>()
+            val tick = prefs[TickKey] ?: 0L
+            val themeStr = prefs[ThemeKey]
+            val themeMode = themeStr?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() }
+                ?: settingsRepo.settings.value.themeMode
 
             val isSystemDark = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
                     Configuration.UI_MODE_NIGHT_YES
 
-            val currentColorScheme = when (settings.themeMode) {
+            val currentColorScheme = when (themeMode) {
                 ThemeMode.System -> if (isSystemDark) DarkColorScheme else LightColorScheme
                 ThemeMode.Light -> LightColorScheme
                 ThemeMode.Dark -> DarkColorScheme
                 ThemeMode.Pink -> PinkColorScheme
             }
-            val currentOutlineVariant = when (settings.themeMode) {
+            val currentOutlineVariant = when (themeMode) {
                 ThemeMode.System -> if (isSystemDark) DarkOutlineVariant else LightOutlineVariant
                 ThemeMode.Light -> LightOutlineVariant
                 ThemeMode.Dark -> DarkOutlineVariant
@@ -137,7 +141,7 @@ class NextTasksWidget : GlanceAppWidget() {
                 WidgetContent(
                     tasks = tasks,
                     tick = tick,
-                    themeMode = settings.themeMode,
+                    themeMode = themeMode,
                     widgetDivider = widgetDivider,
                 )
             }
@@ -146,11 +150,20 @@ class NextTasksWidget : GlanceAppWidget() {
 
     companion object {
         val TickKey = longPreferencesKey("tick")
+        val ThemeKey = stringPreferencesKey("theme_mode")
 
         suspend fun refresh(context: Context) {
+            val settingsRepo = SettingsRepository(
+                SharedPreferencesSettings(context.getSharedPreferences("settings", Context.MODE_PRIVATE))
+            )
+            val currentTheme = settingsRepo.settings.value.themeMode.name
+
             val ids = GlanceAppWidgetManager(context).getGlanceIds(NextTasksWidget::class.java)
             ids.forEach { id ->
-                updateAppWidgetState(context, id) { it[TickKey] = System.currentTimeMillis() }
+                updateAppWidgetState(context, id) { prefs ->
+                    prefs[TickKey] = System.currentTimeMillis()
+                    prefs[ThemeKey] = currentTheme
+                }
             }
             NextTasksWidget().updateAll(context)
         }

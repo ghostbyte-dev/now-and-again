@@ -56,6 +56,7 @@ import dev.ghostbyte.nowandagain.generated.resources.setting_reminder_time
 import dev.ghostbyte.nowandagain.generated.resources.settings_title
 import dev.ghostbyte.nowandagain.generated.resources.theme_dark
 import dev.ghostbyte.nowandagain.generated.resources.theme_light
+import dev.ghostbyte.nowandagain.generated.resources.theme_pink
 import dev.ghostbyte.nowandagain.generated.resources.theme_system
 import dev.ghostbyte.nowandagain.ui.components.ListDivider
 import dev.ghostbyte.nowandagain.ui.theme.TopBarButton
@@ -115,6 +116,7 @@ fun SettingsScreen(
                 ThemeMode.System to stringResource(Res.string.theme_system),
                 ThemeMode.Light to stringResource(Res.string.theme_light),
                 ThemeMode.Dark to stringResource(Res.string.theme_dark),
+                ThemeMode.Pink to stringResource(Res.string.theme_pink),
             )
             SingleChoiceSegmentedButtonRow(
                 Modifier

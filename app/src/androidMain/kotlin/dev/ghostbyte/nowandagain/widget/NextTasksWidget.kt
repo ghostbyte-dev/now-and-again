@@ -44,6 +44,7 @@ import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.glance.appwidget.updateAll
 import androidx.glance.background
 import androidx.glance.color.ColorProvider
+import androidx.glance.unit.ColorProvider as GlanceColorProvider
 import androidx.glance.currentState
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
@@ -62,9 +63,12 @@ import androidx.glance.state.PreferencesGlanceStateDefinition
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
+import com.russhwolf.settings.SharedPreferencesSettings
 import dev.ghostbyte.nowandagain.MainActivity
 import dev.ghostbyte.nowandagain.R
+import dev.ghostbyte.nowandagain.data.SettingsRepository
 import dev.ghostbyte.nowandagain.data.Task
+import dev.ghostbyte.nowandagain.data.ThemeMode
 import dev.ghostbyte.nowandagain.data.getDatabaseBuilder
 import dev.ghostbyte.nowandagain.data.getRoomDatabase
 import dev.ghostbyte.nowandagain.domain.TaskStatus
@@ -82,15 +86,11 @@ import dev.ghostbyte.nowandagain.ui.theme.LightColorScheme
 import dev.ghostbyte.nowandagain.ui.theme.LightOutlineVariant
 import dev.ghostbyte.nowandagain.ui.theme.Orange40
 import dev.ghostbyte.nowandagain.ui.theme.Orange80
+import dev.ghostbyte.nowandagain.ui.theme.PinkColorScheme
+import dev.ghostbyte.nowandagain.ui.theme.PinkOutlineVariant
 import dev.ghostbyte.nowandagain.ui.theme.Red40
 import dev.ghostbyte.nowandagain.ui.theme.Red80
 import kotlinx.datetime.LocalDateTime
-
-private val WidgetColors = ColorProviders(light = LightColorScheme, dark = DarkColorScheme)
-private val WidgetDivider = ColorProvider(
-    day = LightOutlineVariant.copy(alpha = 0.5f),
-    night = DarkOutlineVariant.copy(alpha = 0.5f),
-)
 
 private val BarHeight = 10.dp
 private val SegmentGap = 2.dp
@@ -103,10 +103,44 @@ class NextTasksWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val dao = getRoomDatabase(getDatabaseBuilder(context)).taskDao()
         val initial = dao.getActive()
+        val settingsRepo = SettingsRepository(
+            SharedPreferencesSettings(context.getSharedPreferences("settings", Context.MODE_PRIVATE))
+        )
         provideContent {
             val tasks by dao.observeActive().collectAsState(initial = initial)
+            val settings by settingsRepo.settings.collectAsState(initial = settingsRepo.settings.value)
             val tick = currentState<Preferences>()[TickKey] ?: 0L
-            GlanceTheme(colors = WidgetColors) { WidgetContent(tasks, tick) }
+
+            val isSystemDark = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+                    Configuration.UI_MODE_NIGHT_YES
+
+            val currentColorScheme = when (settings.themeMode) {
+                ThemeMode.System -> if (isSystemDark) DarkColorScheme else LightColorScheme
+                ThemeMode.Light -> LightColorScheme
+                ThemeMode.Dark -> DarkColorScheme
+                ThemeMode.Pink -> PinkColorScheme
+            }
+            val currentOutlineVariant = when (settings.themeMode) {
+                ThemeMode.System -> if (isSystemDark) DarkOutlineVariant else LightOutlineVariant
+                ThemeMode.Light -> LightOutlineVariant
+                ThemeMode.Dark -> DarkOutlineVariant
+                ThemeMode.Pink -> PinkOutlineVariant
+            }
+
+            val widgetColors = ColorProviders(light = currentColorScheme, dark = currentColorScheme)
+            val widgetDivider = ColorProvider(
+                day = currentOutlineVariant.copy(alpha = 0.5f),
+                night = currentOutlineVariant.copy(alpha = 0.5f),
+            )
+
+            GlanceTheme(colors = widgetColors) {
+                WidgetContent(
+                    tasks = tasks,
+                    tick = tick,
+                    themeMode = settings.themeMode,
+                    widgetDivider = widgetDivider,
+                )
+            }
         }
     }
 
@@ -126,7 +160,12 @@ class NextTasksWidget : GlanceAppWidget() {
 val TaskIdKey = ActionParameters.Key<Long>("taskId")
 
 @Composable
-private fun WidgetContent(tasks: List<Task>, tick: Long) {
+private fun WidgetContent(
+    tasks: List<Task>,
+    tick: Long,
+    themeMode: ThemeMode,
+    widgetDivider: GlanceColorProvider,
+) {
     val context = LocalContext.current
     val now = remember(tick, tasks) { currentLocalDateTime() }
     val today = now.date
@@ -162,11 +201,11 @@ private fun WidgetContent(tasks: List<Task>, tick: Long) {
                             Box(GlanceModifier.fillMaxWidth().padding(horizontal = 12.dp)) {
                                 Box(
                                     GlanceModifier.fillMaxWidth().height(1.dp)
-                                        .background(WidgetDivider)
+                                        .background(widgetDivider)
                                 ) {}
                             }
                         }
-                        TaskRow(task, now, barWidth)
+                        TaskRow(task, now, barWidth, themeMode)
                     }
                 }
             }
@@ -175,7 +214,7 @@ private fun WidgetContent(tasks: List<Task>, tick: Long) {
 }
 
 @Composable
-private fun TaskRow(task: Task, now: LocalDateTime, barWidth: Dp) {
+private fun TaskRow(task: Task, now: LocalDateTime, barWidth: Dp, themeMode: ThemeMode) {
     val context = LocalContext.current
     val today = now.date
     val status = task.status(today)
@@ -229,6 +268,7 @@ private fun TaskRow(task: Task, now: LocalDateTime, barWidth: Dp) {
             progress = progress,
             intervalDays = task.intervalDays,
             status = status,
+            themeMode = themeMode,
         )
     }
 }
@@ -253,22 +293,30 @@ private fun DoneButton(task: Task) {
 }
 
 @Composable
-private fun SegmentedBar(progress: Float, intervalDays: Int, status: TaskStatus) {
+private fun SegmentedBar(progress: Float, intervalDays: Int, status: TaskStatus, themeMode: ThemeMode) {
     val context = LocalContext.current
     val density = context.resources.displayMetrics.density
-    val dark = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
-            Configuration.UI_MODE_NIGHT_YES
+    val dark = when (themeMode) {
+        ThemeMode.System -> (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        ThemeMode.Light -> false
+        ThemeMode.Dark -> true
+        ThemeMode.Pink -> false
+    }
 
-    val light = LightColorScheme
-    val darkScheme = DarkColorScheme
+    val colorScheme = when (themeMode) {
+        ThemeMode.System -> if (dark) DarkColorScheme else LightColorScheme
+        ThemeMode.Light -> LightColorScheme
+        ThemeMode.Dark -> DarkColorScheme
+        ThemeMode.Pink -> PinkColorScheme
+    }
 
     val fill = when (status) {
         TaskStatus.DoneToday -> if (dark) Green80 else Green40
         TaskStatus.DueToday -> if (dark) Orange80 else Orange40
         TaskStatus.Overdue -> if (dark) Red80 else Red40
-        TaskStatus.Fine -> if (dark) darkScheme.primary else light.primary
+        TaskStatus.Fine -> colorScheme.primary
     }.toArgb()
-    val track = (if (dark) darkScheme.surfaceContainerHighest else light.surfaceContainerHighest).toArgb()
+    val track = colorScheme.surfaceContainerHighest.toArgb()
 
     val widthPx = (((LocalSize.current.width - 40.dp).value) * density).toInt().coerceIn(200, 720)
     val heightPx = (BarHeight.value * density).toInt().coerceAtLeast(8)

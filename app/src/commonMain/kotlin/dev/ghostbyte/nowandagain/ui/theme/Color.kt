@@ -26,6 +26,18 @@ val DarkVariantText = Color(0xFFA3A3A3)
 val DarkOutline = Color(0xFF7A7A7A)
 val DarkOutlineVariant = Color(0xFF333333)
 
+// Pink: soft rose paper and deep berry ink
+val PinkPaper = Color(0xFFFDF0F4)
+val PinkInk = Color(0xFF3D0E1E)
+val PinkLowest = Color(0xFFFFF7FA)
+val PinkLow = Color(0xFFF8E2EC)
+val PinkContainer = Color(0xFFF4D6E3)
+val PinkHigh = Color(0xFFF0C7D7)
+val PinkHighest = Color(0xFFE9B7CB)
+val PinkVariantText = Color(0xFF804659)
+val PinkOutline = Color(0xFFAB687E)
+val PinkOutlineVariant = Color(0xFFE4BCCB)
+
 // Status colors (light mode / dark mode)
 val Red40 = Color(0xFFB3261E)
 val Red80 = Color(0xFFFF5247)

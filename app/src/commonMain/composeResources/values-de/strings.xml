@@ -85,6 +85,7 @@
     <string name="theme_system">System</string>
     <string name="theme_light">Hell</string>
     <string name="theme_dark">Dunkel</string>
+    <string name="theme_pink">Rosa</string>
     <string name="section_reminder">Erinnerung</string>
     <string name="section_widget">Widget</string>
     <string name="setting_reminder">Tägliche Erinnerung</string>

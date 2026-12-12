@@ -23,9 +23,10 @@ fun MainViewController(): UIViewController {
             ThemeMode.System -> isSystemInDarkTheme()
             ThemeMode.Light -> false
             ThemeMode.Dark -> true
+            ThemeMode.Pink -> false
         }
 
-        NowAndAgainTheme(darkTheme = dark) {
+        NowAndAgainTheme(themeMode = settings.themeMode) {
             AppNavigation(
                 database = database,
                 settingsRepository = settingsRepository,

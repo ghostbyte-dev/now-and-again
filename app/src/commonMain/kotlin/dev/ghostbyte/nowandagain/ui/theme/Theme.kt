@@ -6,6 +6,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import dev.ghostbyte.nowandagain.data.ThemeMode
 
 val LightColorScheme = lightColorScheme(
     primary = Ink,
@@ -71,16 +72,61 @@ val DarkColorScheme = darkColorScheme(
     inversePrimary = Charcoal,
 )
 
+val PinkColorScheme = lightColorScheme(
+    primary = PinkInk,
+    onPrimary = PinkPaper,
+    primaryContainer = PinkHighest,
+    onPrimaryContainer = PinkInk,
+    secondary = PinkVariantText,
+    onSecondary = PinkPaper,
+    secondaryContainer = PinkHighest,
+    onSecondaryContainer = PinkInk,
+    tertiary = PinkVariantText,
+    onTertiary = PinkPaper,
+    background = PinkPaper,
+    onBackground = PinkInk,
+    surface = PinkPaper,
+    onSurface = PinkInk,
+    surfaceVariant = PinkHigh,
+    onSurfaceVariant = PinkVariantText,
+    surfaceContainerLowest = PinkLowest,
+    surfaceContainerLow = PinkLow,
+    surfaceContainer = PinkContainer,
+    surfaceContainerHigh = PinkHigh,
+    surfaceContainerHighest = PinkHighest,
+    outline = PinkOutline,
+    outlineVariant = PinkOutlineVariant,
+    error = Red40,
+    onError = PinkPaper,
+    onErrorContainer = PinkInk,
+    inverseSurface = PinkInk,
+    inverseOnSurface = PinkPaper,
+    inversePrimary = PinkPaper,
+)
+
 @Composable
 fun NowAndAgainTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    themeMode: ThemeMode = ThemeMode.System,
+    darkTheme: Boolean = when (themeMode) {
+        ThemeMode.System -> isSystemInDarkTheme()
+        ThemeMode.Light -> false
+        ThemeMode.Dark -> true
+        ThemeMode.Pink -> false
+    },
     content: @Composable () -> Unit,
 ) {
+    val colorScheme = when (themeMode) {
+        ThemeMode.System -> if (darkTheme) DarkColorScheme else LightColorScheme
+        ThemeMode.Light -> LightColorScheme
+        ThemeMode.Dark -> DarkColorScheme
+        ThemeMode.Pink -> PinkColorScheme
+    }
+
     CompositionLocalProvider(
         LocalStatusColors provides if (darkTheme) DarkStatus else LightStatus
     ) {
         MaterialTheme(
-            colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme,
+            colorScheme = colorScheme,
             typography = appTypography(),
             shapes = AppShapes,
             content = content,

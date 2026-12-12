@@ -16,6 +16,7 @@ import dev.ghostbyte.nowandagain.data.AppLanguage
 import dev.ghostbyte.nowandagain.data.SettingsRepository
 import dev.ghostbyte.nowandagain.data.getDatabaseBuilder
 import dev.ghostbyte.nowandagain.data.getRoomDatabase
+import dev.ghostbyte.nowandagain.notifications.ReminderScheduler
 import dev.ghostbyte.nowandagain.ui.AppNavigation
 import dev.ghostbyte.nowandagain.ui.theme.NowAndAgainTheme
 import platform.Foundation.NSLocale
@@ -28,13 +29,18 @@ private const val APP_GROUP_ID = "group.dev.ghostbyte.nowandagain"
 fun MainViewController(
     onTaskChanged: (() -> Unit)? = null,
 ): UIViewController {
-    AppLanguage.onLanguageChanged = {
-        onTaskChanged?.invoke()
-    }
-
     val database = getRoomDatabase(getDatabaseBuilder())
     val userDefaults = NSUserDefaults(suiteName = APP_GROUP_ID) ?: NSUserDefaults.standardUserDefaults
     val settingsRepository = SettingsRepository(NSUserDefaultsSettings(userDefaults))
+
+    fun handleTaskOrSettingsChanged() {
+        onTaskChanged?.invoke()
+        ReminderScheduler.schedule(database, settingsRepository)
+    }
+
+    AppLanguage.onLanguageChanged = {
+        handleTaskOrSettingsChanged()
+    }
 
     return ComposeUIViewController {
         val settings by settingsRepository.settings.collectAsStateWithLifecycle()
@@ -58,6 +64,10 @@ fun MainViewController(
             onTaskChanged?.invoke()
         }
 
+        LaunchedEffect(settings.reminderEnabled, settings.reminderHour, settings.reminderMinute) {
+            ReminderScheduler.schedule(database, settingsRepository)
+        }
+
         @Suppress("UNCHECKED_CAST")
         val providableLocaleList = LocalLocaleList as ProvidableCompositionLocal<LocaleList>
 
@@ -68,7 +78,7 @@ fun MainViewController(
                         database = database,
                         settingsRepository = settingsRepository,
                         onTaskChanged = {
-                            onTaskChanged?.invoke()
+                            handleTaskOrSettingsChanged()
                         },
                     )
                 }

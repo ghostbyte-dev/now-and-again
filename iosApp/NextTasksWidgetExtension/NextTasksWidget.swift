@@ -219,7 +219,97 @@ struct NextTasksTimelineProvider: TimelineProvider {
     }
 }
 
-// MARK: - SwiftUI Views
+// MARK: - SwiftUI Views & Theme Resolution
+
+enum AppThemeMode {
+    case system, light, dark, pink
+
+    static func current(colorScheme: ColorScheme) -> AppThemeMode {
+        let str = UserDefaults(suiteName: "group.dev.ghostbyte.nowandagain")?.string(forKey: "theme_mode") ?? "System"
+        switch str {
+        case "Light": return .light
+        case "Dark": return .dark
+        case "Pink": return .pink
+        default: return colorScheme == .dark ? .dark : .light
+        }
+    }
+
+    var backgroundColor: Color {
+        switch self {
+        case .pink:
+            return Color(red: 0xFD/255.0, green: 0xF0/255.0, blue: 0xF4/255.0)
+        case .dark:
+            return Color(red: 0x12/255.0, green: 0x12/255.0, blue: 0x12/255.0)
+        case .light, .system:
+            return Color(red: 0xF5/255.0, green: 0xF5/255.0, blue: 0xF3/255.0)
+        }
+    }
+
+    var primaryTextColor: Color {
+        switch self {
+        case .pink:
+            return Color(red: 0x3D/255.0, green: 0x0E/255.0, blue: 0x1E/255.0)
+        case .dark:
+            return Color(white: 0.93)
+        case .light, .system:
+            return Color(white: 0.1)
+        }
+    }
+
+    var variantTextColor: Color {
+        switch self {
+        case .pink:
+            return Color(red: 0x80/255.0, green: 0x46/255.0, blue: 0x59/255.0)
+        case .dark:
+            return Color(white: 0.64)
+        case .light, .system:
+            return Color(white: 0.36)
+        }
+    }
+
+    var dividerColor: Color {
+        switch self {
+        case .pink:
+            return Color(red: 0xE4/255.0, green: 0xBC/255.0, blue: 0xCB/255.0)
+        case .dark:
+            return Color(white: 0.2)
+        case .light, .system:
+            return Color(white: 0.8)
+        }
+    }
+
+    var doneButtonBackgroundColor: Color {
+        primaryTextColor
+    }
+
+    var doneButtonIconColor: Color {
+        backgroundColor
+    }
+
+    var trackColor: Color {
+        switch self {
+        case .pink:
+            return Color(red: 0xE9/255.0, green: 0xB7/255.0, blue: 0xCB/255.0)
+        case .dark:
+            return Color(red: 0x2A/255.0, green: 0x2A/255.0, blue: 0x2A/255.0)
+        case .light, .system:
+            return Color(red: 0xDD/255.0, green: 0xDD/255.0, blue: 0xDB/255.0)
+        }
+    }
+
+    func barFillColor(status: TaskItem.TaskStatus) -> Color {
+        switch status {
+        case .doneToday:
+            return self == .dark ? Color(red: 0x81/255.0, green: 0xC7/255.0, blue: 0x84/255.0) : Color(red: 0x2E/255.0, green: 0x7D/255.0, blue: 0x32/255.0)
+        case .dueToday:
+            return self == .dark ? Color(red: 0xFF/255.0, green: 0xB7/255.0, blue: 0x4D/255.0) : Color(red: 0xD9/255.0, green: 0x70/255.0, blue: 0x00/255.0)
+        case .overdue:
+            return self == .dark ? Color(red: 0xFF/255.0, green: 0x52/255.0, blue: 0x47/255.0) : Color(red: 0xB3/255.0, green: 0x26/255.0, blue: 0x1E/255.0)
+        case .fine:
+            return primaryTextColor
+        }
+    }
+}
 
 struct NextTasksWidgetEntryView: View {
     var entry: NextTasksEntry
@@ -228,6 +318,7 @@ struct NextTasksWidgetEntryView: View {
 
     var body: some View {
         let todayEpochDay = DateHelper.currentEpochDay(for: entry.date)
+        let theme = AppThemeMode.current(colorScheme: colorScheme)
 
         Group {
             if entry.tasks.isEmpty {
@@ -237,7 +328,7 @@ struct NextTasksWidgetEntryView: View {
                         Spacer()
                         Text("No upcoming tasks")
                             .font(.subheadline)
-                            .foregroundColor(colorScheme == .dark ? Color(white: 0.6) : Color(white: 0.4))
+                            .foregroundColor(theme.variantTextColor)
                         Spacer()
                     }
                     Spacer()
@@ -247,7 +338,7 @@ struct NextTasksWidgetEntryView: View {
                 case .systemSmall:
                     if let firstTask = entry.tasks.first {
                         VStack(alignment: .leading, spacing: 6) {
-                            TaskRowView(task: firstTask, now: entry.date, todayEpochDay: todayEpochDay)
+                            TaskRowView(task: firstTask, now: entry.date, todayEpochDay: todayEpochDay, theme: theme)
                             Spacer(minLength: 0)
                         }
                         .padding(12)
@@ -257,10 +348,10 @@ struct NextTasksWidgetEntryView: View {
                         ForEach(Array(entry.tasks.prefix(family == .systemMedium ? 2 : 5).enumerated()), id: \.element.id) { index, task in
                             if index > 0 {
                                 Divider()
-                                    .background(colorScheme == .dark ? Color(white: 0.2) : Color(white: 0.8))
+                                    .background(theme.dividerColor)
                                     .padding(.horizontal, 12)
                             }
-                            TaskRowView(task: task, now: entry.date, todayEpochDay: todayEpochDay)
+                            TaskRowView(task: task, now: entry.date, todayEpochDay: todayEpochDay, theme: theme)
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 8)
                         }
@@ -270,16 +361,7 @@ struct NextTasksWidgetEntryView: View {
             }
         }
         .containerBackground(for: .widget) {
-            widgetBackground
-        }
-    }
-
-    @ViewBuilder
-    private var widgetBackground: some View {
-        if colorScheme == .dark {
-            Color(red: 0x12/255.0, green: 0x12/255.0, blue: 0x12/255.0)
-        } else {
-            Color(red: 0xF5/255.0, green: 0xF5/255.0, blue: 0xF3/255.0)
+            theme.backgroundColor
         }
     }
 }
@@ -288,7 +370,7 @@ struct TaskRowView: View {
     let task: TaskItem
     let now: Date
     let todayEpochDay: Int
-    @Environment(\.colorScheme) var colorScheme
+    let theme: AppThemeMode
 
     var body: some View {
         let status = task.status(todayEpochDay: todayEpochDay)
@@ -300,27 +382,27 @@ struct TaskRowView: View {
                     Text(task.name)
                         .font(.system(size: 16, weight: .bold))
                         .lineLimit(1)
-                        .foregroundColor(colorScheme == .dark ? Color(white: 0.93) : Color(white: 0.1))
+                        .foregroundColor(theme.primaryTextColor)
                     Text(task.dueLabel(todayEpochDay: todayEpochDay))
                         .font(.system(size: 12))
                         .lineLimit(1)
-                        .foregroundColor(colorScheme == .dark ? Color(white: 0.64) : Color(white: 0.36))
+                        .foregroundColor(theme.variantTextColor)
                 }
                 Spacer(minLength: 8)
                 if status == .doneToday {
                     Image(systemName: "checkmark")
                         .font(.system(size: 16, weight: .bold))
-                        .foregroundColor(colorScheme == .dark ? Color(white: 0.64) : Color(white: 0.36))
+                        .foregroundColor(theme.variantTextColor)
                         .frame(width: 36, height: 36)
                 } else {
                     Button(intent: MarkTaskDoneIntent(taskId: task.id)) {
                         Image(systemName: "checkmark")
                             .font(.system(size: 16, weight: .bold))
-                            .foregroundColor(colorScheme == .dark ? Color(red: 0x12/255.0, green: 0x12/255.0, blue: 0x12/255.0) : Color(red: 0xF5/255.0, green: 0xF5/255.0, blue: 0xF3/255.0))
+                            .foregroundColor(theme.doneButtonIconColor)
                             .frame(width: 36, height: 36)
                             .background(
                                 RoundedRectangle(cornerRadius: 8)
-                                    .fill(colorScheme == .dark ? Color(white: 0.93) : Color(white: 0.1))
+                                    .fill(theme.doneButtonBackgroundColor)
                             )
                     }
                     .buttonStyle(.plain)
@@ -330,7 +412,7 @@ struct TaskRowView: View {
                 progress: progress,
                 intervalDays: task.intervalDays,
                 status: status,
-                colorScheme: colorScheme
+                theme: theme
             )
         }
     }
@@ -340,24 +422,7 @@ struct SegmentedProgressBar: View {
     let progress: Float
     let intervalDays: Int
     let status: TaskItem.TaskStatus
-    let colorScheme: ColorScheme
-
-    private var fillColor: Color {
-        switch status {
-        case .doneToday:
-            return colorScheme == .dark ? Color(red: 0x81/255.0, green: 0xC7/255.0, blue: 0x84/255.0) : Color(red: 0x2E/255.0, green: 0x7D/255.0, blue: 0x32/255.0)
-        case .dueToday:
-            return colorScheme == .dark ? Color(red: 0xFF/255.0, green: 0xB7/255.0, blue: 0x4D/255.0) : Color(red: 0xD9/255.0, green: 0x70/255.0, blue: 0x00/255.0)
-        case .overdue:
-            return colorScheme == .dark ? Color(red: 0xFF/255.0, green: 0x52/255.0, blue: 0x47/255.0) : Color(red: 0xB3/255.0, green: 0x26/255.0, blue: 0x1E/255.0)
-        case .fine:
-            return colorScheme == .dark ? Color(white: 0.93) : Color(white: 0.1)
-        }
-    }
-
-    private var trackColor: Color {
-        colorScheme == .dark ? Color(red: 0x2A/255.0, green: 0x2A/255.0, blue: 0x2A/255.0) : Color(red: 0xDD/255.0, green: 0xDD/255.0, blue: 0xDB/255.0)
-    }
+    let theme: AppThemeMode
 
     var body: some View {
         GeometryReader { geometry in
@@ -372,11 +437,11 @@ struct SegmentedProgressBar: View {
                     let part = min(max(progress * Float(count) - Float(i), 0.0), 1.0)
                     ZStack(alignment: .leading) {
                         RoundedRectangle(cornerRadius: 3)
-                            .fill(trackColor)
+                            .fill(theme.trackColor)
                         if part > 0 {
                             GeometryReader { segGeo in
                                 RoundedRectangle(cornerRadius: 3)
-                                    .fill(fillColor)
+                                    .fill(theme.barFillColor(status: status))
                                     .frame(width: segGeo.size.width * CGFloat(part))
                             }
                         }

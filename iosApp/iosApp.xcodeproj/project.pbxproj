@@ -6,17 +6,55 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		A900000B2C1234560000000B /* NextTasksWidgetExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = A90000022C12345600000002; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A900000D2C1234560000000D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44F638E22267AEAEB814C2C7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A90000082C12345600000008;
+			remoteInfo = NextTasksWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A900000A2C1234560000000A /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A900000B2C1234560000000B /* NextTasksWidgetExtension.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		3F29D3C0181DC2B7A9049986 /* Now and Again.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Now and Again.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A90000022C12345600000002 /* NextTasksWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NextTasksWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		588150BE03089650A9D8B279 /* Exceptions for "iosApp" folder in "iosApp" target */ = {
+		588150BE03089650A9D8B279 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
+				iosApp.entitlements,
 			);
 			target = 6BEAF369576D1E2EF671EC24 /* iosApp */;
+		};
+		A900000E2C1234560000000E /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+				NextTasksWidgetExtension.entitlements,
+			);
+			target = A90000082C12345600000008 /* NextTasksWidgetExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -24,13 +62,33 @@
 		44EB5586835C48B0CDF86BB5 /* iosApp */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				588150BE03089650A9D8B279 /* Exceptions for "iosApp" folder in "iosApp" target */,
+				588150BE03089650A9D8B279 /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
 			);
 			path = iosApp;
 			sourceTree = "<group>";
 		};
+		A90000012C12345600000001 /* NextTasksWidgetExtension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A900000E2C1234560000000E /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = NextTasksWidgetExtension;
+			sourceTree = "<group>";
+		};
 		A4F138C1E8D0B278EE1D2469 /* Configuration */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
 			path = Configuration;
 			sourceTree = "<group>";
 		};
@@ -38,6 +96,13 @@
 
 /* Begin PBXFrameworksBuildPhase section */
 		702B087C36A8C48829C720C3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A90000062C12345600000006 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -52,6 +117,7 @@
 			children = (
 				A4F138C1E8D0B278EE1D2469 /* Configuration */,
 				44EB5586835C48B0CDF86BB5 /* iosApp */,
+				A90000012C12345600000001 /* NextTasksWidgetExtension */,
 				34D9C4369FB2B2107B278D43 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -60,6 +126,7 @@
 			isa = PBXGroup;
 			children = (
 				3F29D3C0181DC2B7A9049986 /* Now and Again.app */,
+				A90000022C12345600000002 /* NextTasksWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -75,10 +142,12 @@
 				354EA4B35782B031E4157C66 /* Sources */,
 				702B087C36A8C48829C720C3 /* Frameworks */,
 				A3270F776106533E06CE0A64 /* Resources */,
+				A900000A2C1234560000000A /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A900000C2C1234560000000C /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				44EB5586835C48B0CDF86BB5 /* iosApp */,
@@ -89,6 +158,28 @@
 			productName = iosApp;
 			productReference = 3F29D3C0181DC2B7A9049986 /* Now and Again.app */;
 			productType = "com.apple.product-type.application";
+		};
+		A90000082C12345600000008 /* NextTasksWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A90000092C12345600000009 /* Build configuration list for PBXNativeTarget "NextTasksWidgetExtension" */;
+			buildPhases = (
+				A90000032C12345600000003 /* Sources */,
+				A90000062C12345600000006 /* Frameworks */,
+				A90000072C12345600000007 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A90000012C12345600000001 /* NextTasksWidgetExtension */,
+			);
+			name = NextTasksWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = NextTasksWidgetExtension;
+			productReference = A90000022C12345600000002 /* NextTasksWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -101,6 +192,9 @@
 				LastUpgradeCheck = 1620;
 				TargetAttributes = {
 					6BEAF369576D1E2EF671EC24 = {
+						CreatedOnToolsVersion = 16.2;
+					};
+					A90000082C12345600000008 = {
 						CreatedOnToolsVersion = 16.2;
 					};
 				};
@@ -120,12 +214,20 @@
 			projectRoot = "";
 			targets = (
 				6BEAF369576D1E2EF671EC24 /* iosApp */,
+				A90000082C12345600000008 /* NextTasksWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		A3270F776106533E06CE0A64 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A90000072C12345600000007 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -158,6 +260,13 @@
 
 /* Begin PBXSourcesBuildPhase section */
 		354EA4B35782B031E4157C66 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A90000032C12345600000003 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -231,6 +340,7 @@
 				ARCHS = arm64;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = iosApp/iosApp.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_ASSET_PATHS = "\"iosApp/Preview Content\"";
@@ -325,6 +435,7 @@
 				ARCHS = arm64;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = iosApp/iosApp.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_ASSET_PATHS = "\"iosApp/Preview Content\"";
@@ -348,6 +459,60 @@
 			};
 			name = Debug;
 		};
+		A90000102C12345600000010 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				CODE_SIGN_ENTITLEMENTS = NextTasksWidgetExtension/NextTasksWidgetExtension.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 4FA7X6639Y;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NextTasksWidgetExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Next Tasks Widget";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "dev.ghostbyte.nowandagain.NowandAgain$(TEAM_ID).NextTasksWidgetExtension";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A90000112C12345600000011 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				CODE_SIGN_ENTITLEMENTS = NextTasksWidgetExtension/NextTasksWidgetExtension.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 4FA7X6639Y;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NextTasksWidgetExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Next Tasks Widget";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "dev.ghostbyte.nowandagain.NowandAgain$(TEAM_ID).NextTasksWidgetExtension";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -365,6 +530,15 @@
 			buildConfigurations = (
 				F58E4CF8E0DA0E4D43C15239 /* Debug */,
 				528C4EDC5D3385DCE9FB1C44 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A90000092C12345600000009 /* Build configuration list for PBXNativeTarget "NextTasksWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A90000102C12345600000010 /* Debug */,
+				A90000112C12345600000011 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

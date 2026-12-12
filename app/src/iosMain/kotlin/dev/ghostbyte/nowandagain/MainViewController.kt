@@ -14,22 +14,21 @@ import dev.ghostbyte.nowandagain.ui.theme.NowAndAgainTheme
 import platform.Foundation.NSUserDefaults
 import platform.UIKit.UIViewController
 
-fun MainViewController(): UIViewController {
+fun MainViewController(
+    onTaskChanged: (() -> Unit)? = null,
+): UIViewController {
     val database = getRoomDatabase(getDatabaseBuilder())
     val settingsRepository = SettingsRepository(NSUserDefaultsSettings(NSUserDefaults.standardUserDefaults))
     return ComposeUIViewController {
         val settings by settingsRepository.settings.collectAsStateWithLifecycle()
-        val dark = when (settings.themeMode) {
-            ThemeMode.System -> isSystemInDarkTheme()
-            ThemeMode.Light -> false
-            ThemeMode.Dark -> true
-            ThemeMode.Pink -> false
-        }
 
         NowAndAgainTheme(themeMode = settings.themeMode) {
             AppNavigation(
                 database = database,
                 settingsRepository = settingsRepository,
+                onTaskChanged = {
+                    onTaskChanged?.invoke()
+                },
             )
         }
     }

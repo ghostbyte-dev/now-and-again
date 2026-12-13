@@ -69,6 +69,7 @@ import dev.ghostbyte.nowandagain.R
 import dev.ghostbyte.nowandagain.data.SettingsRepository
 import dev.ghostbyte.nowandagain.data.Task
 import dev.ghostbyte.nowandagain.data.ThemeMode
+import dev.ghostbyte.nowandagain.data.currentLocalDate
 import dev.ghostbyte.nowandagain.data.getDatabaseBuilder
 import dev.ghostbyte.nowandagain.data.getRoomDatabase
 import dev.ghostbyte.nowandagain.domain.TaskStatus
@@ -78,6 +79,8 @@ import dev.ghostbyte.nowandagain.domain.dueLabel
 import dev.ghostbyte.nowandagain.domain.markDone
 import dev.ghostbyte.nowandagain.domain.progress
 import dev.ghostbyte.nowandagain.domain.status
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.minus
 import dev.ghostbyte.nowandagain.ui.theme.DarkColorScheme
 import dev.ghostbyte.nowandagain.ui.theme.DarkOutlineVariant
 import dev.ghostbyte.nowandagain.ui.theme.DarkStatus
@@ -138,6 +141,36 @@ class NextTasksWidget : GlanceAppWidget() {
                 WidgetContent(
                     tasks = tasks,
                     tick = tick,
+                    themeMode = themeMode,
+                    widgetDivider = widgetDivider,
+                )
+            }
+        }
+    }
+
+    override suspend fun providePreview(context: Context, widgetCategory: Int) {
+        val sampleTasks = listOf(
+            Task(id = 1, name = "Call grandma", intervalDays = 7, createdDate = currentLocalDate(), lastDoneDate = null),
+            Task(id = 2, name = "Water the plants", intervalDays = 3, createdDate = currentLocalDate(), lastDoneDate = currentLocalDate()),
+            Task(id = 3, name = "Go for a walk", intervalDays = 7, createdDate = currentLocalDate().minus(5, DateTimeUnit.DAY), lastDoneDate = null)
+        )
+        provideContent {
+            val themeMode = ThemeMode.System
+            val isSystemDark = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+                    Configuration.UI_MODE_NIGHT_YES
+            val currentColorScheme = if (isSystemDark) DarkColorScheme else LightColorScheme
+            val currentOutlineVariant = if (isSystemDark) DarkOutlineVariant else LightOutlineVariant
+
+            val widgetColors = ColorProviders(light = currentColorScheme, dark = currentColorScheme)
+            val widgetDivider = ColorProvider(
+                day = currentOutlineVariant.copy(alpha = 0.5f),
+                night = DarkOutlineVariant.copy(alpha = 0.5f),
+            )
+
+            GlanceTheme(colors = widgetColors) {
+                WidgetContent(
+                    tasks = sampleTasks,
+                    tick = System.currentTimeMillis(),
                     themeMode = themeMode,
                     widgetDivider = widgetDivider,
                 )

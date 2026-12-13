@@ -9,8 +9,9 @@ import dev.ghostbyte.nowandagain.domain.TaskStatus
 @Immutable
 data class StatusColors(val success: Color, val warning: Color, val danger: Color)
 
-val LightStatus = StatusColors(success = Green40, warning = Orange40, danger = Red40)
-val DarkStatus = StatusColors(success = Green80, warning = Orange80, danger = Red80)
+val LightStatus = StatusColors(success = LightGreen, warning = LightOrange, danger = LightRed)
+val DarkStatus = StatusColors(success = DarkGreen, warning = DarkOrange, danger = DarkRed)
+val PinkStatus = StatusColors(success = PinkGreen, warning = PinkOrange, danger = PinkRed)
 
 val LocalStatusColors = staticCompositionLocalOf { LightStatus }
 

@@ -9,20 +9,20 @@ import androidx.compose.runtime.CompositionLocalProvider
 import dev.ghostbyte.nowandagain.data.ThemeMode
 
 val LightColorScheme = lightColorScheme(
-    primary = Ink,
-    onPrimary = Paper,
+    primary = LightText,
+    onPrimary = LightBackground,
     primaryContainer = LightHighest,
-    onPrimaryContainer = Ink,
+    onPrimaryContainer = LightText,
     secondary = LightVariantText,
-    onSecondary = Paper,
+    onSecondary = LightBackground,
     secondaryContainer = LightHighest,
-    onSecondaryContainer = Ink,
+    onSecondaryContainer = LightText,
     tertiary = LightVariantText,
-    onTertiary = Paper,
-    background = Paper,
-    onBackground = Ink,
-    surface = Paper,
-    onSurface = Ink,
+    onTertiary = LightBackground,
+    background = LightBackground,
+    onBackground = LightText,
+    surface = LightBackground,
+    onSurface = LightText,
     surfaceVariant = LightHigh,
     onSurfaceVariant = LightVariantText,
     surfaceContainerLowest = LightLowest,
@@ -32,29 +32,29 @@ val LightColorScheme = lightColorScheme(
     surfaceContainerHighest = LightHighest,
     outline = LightOutline,
     outlineVariant = LightOutlineVariant,
-    error = Red40,
-    onError = Paper,
-    onErrorContainer = Ink,
-    inverseSurface = Ink,
-    inverseOnSurface = Paper,
-    inversePrimary = Paper,
+    error = LightRed,
+    onError = LightBackground,
+    onErrorContainer = LightText,
+    inverseSurface = LightText,
+    inverseOnSurface = LightBackground,
+    inversePrimary = LightBackground,
 )
 
 val DarkColorScheme = darkColorScheme(
-    primary = SoftWhite,
-    onPrimary = Charcoal,
+    primary = DarkText,
+    onPrimary = DarkBackground,
     primaryContainer = DarkHighest,
-    onPrimaryContainer = SoftWhite,
+    onPrimaryContainer = DarkText,
     secondary = DarkVariantText,
-    onSecondary = Charcoal,
+    onSecondary = DarkBackground,
     secondaryContainer = DarkHighest,
-    onSecondaryContainer = SoftWhite,
+    onSecondaryContainer = DarkText,
     tertiary = DarkVariantText,
-    onTertiary = Charcoal,
-    background = Charcoal,
-    onBackground = SoftWhite,
-    surface = Charcoal,
-    onSurface = SoftWhite,
+    onTertiary = DarkBackground,
+    background = DarkBackground,
+    onBackground = DarkText,
+    surface = DarkBackground,
+    onSurface = DarkText,
     surfaceVariant = DarkHigh,
     onSurfaceVariant = DarkVariantText,
     surfaceContainerLowest = DarkLowest,
@@ -64,29 +64,29 @@ val DarkColorScheme = darkColorScheme(
     surfaceContainerHighest = DarkHighest,
     outline = DarkOutline,
     outlineVariant = DarkOutlineVariant,
-    error = Red80,
-    onError = Charcoal,
-    onErrorContainer = SoftWhite,
-    inverseSurface = SoftWhite,
-    inverseOnSurface = Charcoal,
-    inversePrimary = Charcoal,
+    error = DarkRed,
+    onError = DarkBackground,
+    onErrorContainer = DarkText,
+    inverseSurface = DarkText,
+    inverseOnSurface = DarkBackground,
+    inversePrimary = DarkBackground,
 )
 
 val PinkColorScheme = lightColorScheme(
-    primary = PinkInk,
-    onPrimary = PinkPaper,
+    primary = PinkPrimary,
+    onPrimary = PinkBackground,
     primaryContainer = PinkHighest,
-    onPrimaryContainer = PinkInk,
+    onPrimaryContainer = PinkText,
     secondary = PinkVariantText,
-    onSecondary = PinkPaper,
+    onSecondary = PinkBackground,
     secondaryContainer = PinkHighest,
-    onSecondaryContainer = PinkInk,
+    onSecondaryContainer = PinkText,
     tertiary = PinkVariantText,
-    onTertiary = PinkPaper,
-    background = PinkPaper,
-    onBackground = PinkInk,
-    surface = PinkPaper,
-    onSurface = PinkInk,
+    onTertiary = PinkBackground,
+    background = PinkBackground,
+    onBackground = PinkText,
+    surface = PinkBackground,
+    onSurface = PinkText,
     surfaceVariant = PinkHigh,
     onSurfaceVariant = PinkVariantText,
     surfaceContainerLowest = PinkLowest,
@@ -96,12 +96,12 @@ val PinkColorScheme = lightColorScheme(
     surfaceContainerHighest = PinkHighest,
     outline = PinkOutline,
     outlineVariant = PinkOutlineVariant,
-    error = Red40,
-    onError = PinkPaper,
-    onErrorContainer = PinkInk,
-    inverseSurface = PinkInk,
-    inverseOnSurface = PinkPaper,
-    inversePrimary = PinkPaper,
+    error = PinkRed,
+    onError = PinkBackground,
+    onErrorContainer = PinkText,
+    inverseSurface = PinkText,
+    inverseOnSurface = PinkBackground,
+    inversePrimary = PinkPrimary,
 )
 
 @Composable
@@ -122,8 +122,15 @@ fun NowAndAgainTheme(
         ThemeMode.Pink -> PinkColorScheme
     }
 
+    val statusColors = when (themeMode) {
+        ThemeMode.System -> if(darkTheme) DarkStatus else LightStatus
+        ThemeMode.Light -> LightStatus
+        ThemeMode.Dark -> DarkStatus
+        ThemeMode.Pink -> PinkStatus
+    }
+
     CompositionLocalProvider(
-        LocalStatusColors provides if (darkTheme) DarkStatus else LightStatus
+        LocalStatusColors provides statusColors,
     ) {
         MaterialTheme(
             colorScheme = colorScheme,

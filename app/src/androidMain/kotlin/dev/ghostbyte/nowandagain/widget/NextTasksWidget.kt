@@ -80,16 +80,13 @@ import dev.ghostbyte.nowandagain.domain.progress
 import dev.ghostbyte.nowandagain.domain.status
 import dev.ghostbyte.nowandagain.ui.theme.DarkColorScheme
 import dev.ghostbyte.nowandagain.ui.theme.DarkOutlineVariant
-import dev.ghostbyte.nowandagain.ui.theme.Green40
-import dev.ghostbyte.nowandagain.ui.theme.Green80
+import dev.ghostbyte.nowandagain.ui.theme.DarkStatus
 import dev.ghostbyte.nowandagain.ui.theme.LightColorScheme
 import dev.ghostbyte.nowandagain.ui.theme.LightOutlineVariant
-import dev.ghostbyte.nowandagain.ui.theme.Orange40
-import dev.ghostbyte.nowandagain.ui.theme.Orange80
+import dev.ghostbyte.nowandagain.ui.theme.LightStatus
 import dev.ghostbyte.nowandagain.ui.theme.PinkColorScheme
 import dev.ghostbyte.nowandagain.ui.theme.PinkOutlineVariant
-import dev.ghostbyte.nowandagain.ui.theme.Red40
-import dev.ghostbyte.nowandagain.ui.theme.Red80
+import dev.ghostbyte.nowandagain.ui.theme.PinkStatus
 import kotlinx.datetime.LocalDateTime
 import androidx.glance.unit.ColorProvider as GlanceColorProvider
 
@@ -185,13 +182,27 @@ private fun WidgetContent(
 
     val barWidth = LocalSize.current.width - 40.dp
 
+    val dark = when (themeMode) {
+        ThemeMode.System -> (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        ThemeMode.Light -> false
+        ThemeMode.Dark -> true
+        ThemeMode.Pink -> false
+    }
+
+    val colorScheme = when (themeMode) {
+        ThemeMode.System -> if (dark) DarkColorScheme else LightColorScheme
+        ThemeMode.Light -> LightColorScheme
+        ThemeMode.Dark -> DarkColorScheme
+        ThemeMode.Pink -> PinkColorScheme
+    }
+
     val items = tasks.sortedWith(
         compareBy({ it.daysLeft(today) }, { -it.progress(now) })
     )
 
     Box(
         modifier = GlanceModifier.fillMaxSize().appWidgetBackground()
-            .background(GlanceTheme.colors.widgetBackground).cornerRadius(16.dp)
+            .background(GlanceColorProvider(colorScheme.background)).cornerRadius(16.dp)
             .clickable(actionStartActivity<MainActivity>())
             .padding(horizontal = 8.dp, vertical = 4.dp),
     ) {
@@ -323,10 +334,17 @@ private fun SegmentedBar(progress: Float, intervalDays: Int, status: TaskStatus,
         ThemeMode.Pink -> PinkColorScheme
     }
 
+    val statusColors = when (themeMode) {
+        ThemeMode.System -> if (dark) DarkStatus else LightStatus
+        ThemeMode.Light -> LightStatus
+        ThemeMode.Dark -> DarkStatus
+        ThemeMode.Pink -> PinkStatus
+    }
+
     val fill = when (status) {
-        TaskStatus.DoneToday -> if (dark) Green80 else Green40
-        TaskStatus.DueToday -> if (dark) Orange80 else Orange40
-        TaskStatus.Overdue -> if (dark) Red80 else Red40
+        TaskStatus.DoneToday -> statusColors.success
+        TaskStatus.DueToday -> statusColors.warning
+        TaskStatus.Overdue -> statusColors.danger
         TaskStatus.Fine -> colorScheme.primary
     }.toArgb()
     val track = colorScheme.surfaceContainerHighest.toArgb()

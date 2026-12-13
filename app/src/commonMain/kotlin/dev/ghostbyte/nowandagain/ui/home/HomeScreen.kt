@@ -8,7 +8,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
@@ -90,7 +89,6 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -103,7 +101,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.ghostbyte.nowandagain.data.AppDatabase
 import dev.ghostbyte.nowandagain.data.Task
 import dev.ghostbyte.nowandagain.data.currentLocalDate
-import dev.ghostbyte.nowandagain.domain.*
+import dev.ghostbyte.nowandagain.domain.TaskIdeas
+import dev.ghostbyte.nowandagain.domain.TaskStatus
+import dev.ghostbyte.nowandagain.domain.dueLabelComposable
+import dev.ghostbyte.nowandagain.domain.intervalLabelComposable
+import dev.ghostbyte.nowandagain.domain.lastDoneLabelComposable
 import dev.ghostbyte.nowandagain.generated.resources.Res
 import dev.ghostbyte.nowandagain.generated.resources.action_cancel
 import dev.ghostbyte.nowandagain.generated.resources.action_delete
@@ -117,10 +119,6 @@ import dev.ghostbyte.nowandagain.generated.resources.empty_action
 import dev.ghostbyte.nowandagain.generated.resources.empty_body
 import dev.ghostbyte.nowandagain.generated.resources.empty_suggestions_title
 import dev.ghostbyte.nowandagain.generated.resources.empty_title
-import dev.ghostbyte.nowandagain.generated.resources.idea_change_bedsheets
-import dev.ghostbyte.nowandagain.generated.resources.idea_nature_walk
-import dev.ghostbyte.nowandagain.generated.resources.idea_screen_free_evening
-import dev.ghostbyte.nowandagain.generated.resources.idea_water_plants
 import dev.ghostbyte.nowandagain.generated.resources.field_last_done
 import dev.ghostbyte.nowandagain.generated.resources.field_task
 import dev.ghostbyte.nowandagain.generated.resources.last_done_never

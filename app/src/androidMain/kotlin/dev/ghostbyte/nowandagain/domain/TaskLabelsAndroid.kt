@@ -19,11 +19,11 @@ import dev.ghostbyte.nowandagain.generated.resources.overdue_days
 import dev.ghostbyte.nowandagain.generated.resources.overdue_one_day
 import dev.ghostbyte.nowandagain.generated.resources.until_date
 import dev.ghostbyte.nowandagain.generated.resources.until_tomorrow
-import java.time.format.TextStyle
-import java.time.temporal.ChronoUnit
 import kotlinx.coroutines.runBlocking
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.getString
+import java.time.format.TextStyle
+import java.time.temporal.ChronoUnit
 
 actual fun Task.dueLabel(today: LocalDate): String {
     val left = daysLeft(today)

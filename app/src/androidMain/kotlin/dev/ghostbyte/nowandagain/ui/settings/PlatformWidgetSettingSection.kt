@@ -1,6 +1,7 @@
 package dev.ghostbyte.nowandagain.ui.settings
 
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import dev.ghostbyte.nowandagain.generated.resources.Res
 import dev.ghostbyte.nowandagain.generated.resources.section_widget

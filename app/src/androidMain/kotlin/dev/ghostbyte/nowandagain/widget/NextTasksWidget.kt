@@ -63,7 +63,6 @@ import androidx.glance.state.PreferencesGlanceStateDefinition
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
-import androidx.glance.unit.ColorProvider as GlanceColorProvider
 import com.russhwolf.settings.SharedPreferencesSettings
 import dev.ghostbyte.nowandagain.MainActivity
 import dev.ghostbyte.nowandagain.R
@@ -92,6 +91,7 @@ import dev.ghostbyte.nowandagain.ui.theme.PinkOutlineVariant
 import dev.ghostbyte.nowandagain.ui.theme.Red40
 import dev.ghostbyte.nowandagain.ui.theme.Red80
 import kotlinx.datetime.LocalDateTime
+import androidx.glance.unit.ColorProvider as GlanceColorProvider
 
 private val BarHeight = 10.dp
 private val SegmentGap = 2.dp

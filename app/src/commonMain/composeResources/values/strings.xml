@@ -99,7 +99,6 @@
     <string name="section_reminder">Reminder</string>
     <string name="setting_reminder">Daily reminder</string>
     <string name="setting_reminder_time">Time</string>
-    <string name="notifications_blocked">Notifications are turned off for this app.</string>
     <string name="notifications_blocked_title">Notifications turned off</string>
     <string name="notifications_blocked_desc">To receive your daily reminder, allow notifications in system settings.</string>
     <string name="notifications_allowed">Notifications enabled</string>

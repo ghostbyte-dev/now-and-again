@@ -3,13 +3,13 @@ package dev.ghostbyte.nowandagain.domain
 import dev.ghostbyte.nowandagain.data.Task
 import dev.ghostbyte.nowandagain.data.currentLocalDate
 import dev.ghostbyte.nowandagain.data.startDate
-import kotlin.time.Clock
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Clock
 
 fun Task.dueDate(): LocalDate = startDate.plus(intervalDays, DateTimeUnit.DAY)
 

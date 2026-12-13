@@ -85,7 +85,7 @@ fun Task.lastDoneLabelComposable(today: LocalDate = currentLocalDate()): String 
     }
 }
 
-private fun DayOfWeek.stringRes(): StringResource = when (this) {
+internal fun DayOfWeek.stringRes(): StringResource = when (this) {
     DayOfWeek.MONDAY -> Res.string.day_monday
     DayOfWeek.TUESDAY -> Res.string.day_tuesday
     DayOfWeek.WEDNESDAY -> Res.string.day_wednesday
@@ -95,7 +95,7 @@ private fun DayOfWeek.stringRes(): StringResource = when (this) {
     DayOfWeek.SUNDAY -> Res.string.day_sunday
 }
 
-private fun Month.stringRes(): StringResource = when (this) {
+internal fun Month.stringRes(): StringResource = when (this) {
     Month.JANUARY -> Res.string.month_jan
     Month.FEBRUARY -> Res.string.month_feb
     Month.MARCH -> Res.string.month_mar

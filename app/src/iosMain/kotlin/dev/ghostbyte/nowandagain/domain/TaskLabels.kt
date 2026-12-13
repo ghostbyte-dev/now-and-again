@@ -2,13 +2,6 @@ package dev.ghostbyte.nowandagain.domain
 
 import dev.ghostbyte.nowandagain.data.Task
 import dev.ghostbyte.nowandagain.generated.resources.Res
-import dev.ghostbyte.nowandagain.generated.resources.day_friday
-import dev.ghostbyte.nowandagain.generated.resources.day_monday
-import dev.ghostbyte.nowandagain.generated.resources.day_saturday
-import dev.ghostbyte.nowandagain.generated.resources.day_sunday
-import dev.ghostbyte.nowandagain.generated.resources.day_thursday
-import dev.ghostbyte.nowandagain.generated.resources.day_tuesday
-import dev.ghostbyte.nowandagain.generated.resources.day_wednesday
 import dev.ghostbyte.nowandagain.generated.resources.due_today
 import dev.ghostbyte.nowandagain.generated.resources.interval_every_day
 import dev.ghostbyte.nowandagain.generated.resources.interval_every_days
@@ -18,27 +11,12 @@ import dev.ghostbyte.nowandagain.generated.resources.last_done_days_ago
 import dev.ghostbyte.nowandagain.generated.resources.last_done_never
 import dev.ghostbyte.nowandagain.generated.resources.last_done_today
 import dev.ghostbyte.nowandagain.generated.resources.last_done_yesterday
-import dev.ghostbyte.nowandagain.generated.resources.month_apr
-import dev.ghostbyte.nowandagain.generated.resources.month_aug
-import dev.ghostbyte.nowandagain.generated.resources.month_dec
-import dev.ghostbyte.nowandagain.generated.resources.month_feb
-import dev.ghostbyte.nowandagain.generated.resources.month_jan
-import dev.ghostbyte.nowandagain.generated.resources.month_jul
-import dev.ghostbyte.nowandagain.generated.resources.month_jun
-import dev.ghostbyte.nowandagain.generated.resources.month_mar
-import dev.ghostbyte.nowandagain.generated.resources.month_may
-import dev.ghostbyte.nowandagain.generated.resources.month_nov
-import dev.ghostbyte.nowandagain.generated.resources.month_oct
-import dev.ghostbyte.nowandagain.generated.resources.month_sep
 import dev.ghostbyte.nowandagain.generated.resources.overdue_days
 import dev.ghostbyte.nowandagain.generated.resources.overdue_one_day
 import dev.ghostbyte.nowandagain.generated.resources.until_date
 import dev.ghostbyte.nowandagain.generated.resources.until_tomorrow
 import kotlinx.coroutines.runBlocking
-import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.Month
-import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getString
 
 actual fun Task.dueLabel(today: LocalDate): String {
@@ -81,29 +59,4 @@ actual fun Task.lastDoneLabel(today: LocalDate): String {
             else -> getString(Res.string.last_done_days_ago, ago)
         }
     }
-}
-
-private fun DayOfWeek.stringRes(): StringResource = when (this) {
-    DayOfWeek.MONDAY -> Res.string.day_monday
-    DayOfWeek.TUESDAY -> Res.string.day_tuesday
-    DayOfWeek.WEDNESDAY -> Res.string.day_wednesday
-    DayOfWeek.THURSDAY -> Res.string.day_thursday
-    DayOfWeek.FRIDAY -> Res.string.day_friday
-    DayOfWeek.SATURDAY -> Res.string.day_saturday
-    DayOfWeek.SUNDAY -> Res.string.day_sunday
-}
-
-private fun Month.stringRes(): StringResource = when (this) {
-    Month.JANUARY -> Res.string.month_jan
-    Month.FEBRUARY -> Res.string.month_feb
-    Month.MARCH -> Res.string.month_mar
-    Month.APRIL -> Res.string.month_apr
-    Month.MAY -> Res.string.month_may
-    Month.JUNE -> Res.string.month_jun
-    Month.JULY -> Res.string.month_jul
-    Month.AUGUST -> Res.string.month_aug
-    Month.SEPTEMBER -> Res.string.month_sep
-    Month.OCTOBER -> Res.string.month_oct
-    Month.NOVEMBER -> Res.string.month_nov
-    Month.DECEMBER -> Res.string.month_dec
 }

@@ -1,9 +1,12 @@
 package dev.ghostbyte.nowandagain.ui.theme
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.painter.Painter
 import dev.ghostbyte.nowandagain.generated.resources.Res
-import dev.ghostbyte.nowandagain.generated.resources.cow
+import dev.ghostbyte.nowandagain.generated.resources.footer_mascot_dark
+import dev.ghostbyte.nowandagain.generated.resources.footer_mascot_light
+import dev.ghostbyte.nowandagain.generated.resources.footer_mascot_pink
 import dev.ghostbyte.nowandagain.generated.resources.ic_back
 import dev.ghostbyte.nowandagain.generated.resources.ic_check
 import dev.ghostbyte.nowandagain.generated.resources.ic_close
@@ -27,4 +30,12 @@ fun rememberBackIcon(): Painter = painterResource(Res.drawable.ic_back)
 fun rememberCloseIcon(): Painter = painterResource(Res.drawable.ic_close)
 
 @Composable
-fun rememberCowIcon(): Painter = painterResource(Res.drawable.cow)
+fun rememberCowIcon(): Painter {
+    val background = MaterialTheme.colorScheme.background
+    val resource = when (background) {
+        PinkBackground -> Res.drawable.footer_mascot_pink
+        DarkBackground -> Res.drawable.footer_mascot_dark
+        else -> Res.drawable.footer_mascot_light
+    }
+    return painterResource(resource)
+}

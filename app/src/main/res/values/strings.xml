@@ -19,7 +19,7 @@
 
     <!-- Notification and widget -->
     <string name="channel_name">Daily reminder</string>
-    <string name="channel_description">A morning summary of tasks that are due</string>
+    <string name="channel_description">A daily summary of tasks that are due</string>
     <string name="notification_title_many">%1$d tasks need you today</string>
     <string name="notification_more">+%1$d more</string>
     <string name="widget_empty">Nothing to keep up with</string>

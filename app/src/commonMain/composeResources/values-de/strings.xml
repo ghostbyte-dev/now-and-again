@@ -68,7 +68,7 @@
     <string name="month_dec">Dez.</string>
 
     <string name="channel_name">Tägliche Erinnerung</string>
-    <string name="channel_description">Eine Morgenübersicht der fälligen Aufgaben</string>
+    <string name="channel_description">Eine tägliche Übersicht der fälligen Aufgaben</string>
     <string name="notification_title_many">%1$d Aufgaben sind heute dran</string>
     <string name="notification_more">+%1$d weitere</string>
     <string name="widget_empty">Nichts zu erledigen</string>
@@ -91,9 +91,13 @@
     <string name="setting_reminder">Tägliche Erinnerung</string>
     <string name="setting_reminder_time">Uhrzeit</string>
     <string name="notifications_blocked">Benachrichtigungen sind für diese App ausgeschaltet.</string>
+    <string name="notifications_blocked_title">Benachrichtigungen deaktiviert</string>
+    <string name="notifications_blocked_desc">Erlaube Benachrichtigungen in den Systemeinstellungen, um deine tägliche Erinnerung zu erhalten.</string>
+    <string name="notifications_allowed">Benachrichtigungen aktiv</string>
     <string name="notifications_open_settings">Einstellungen öffnen</string>
 
     <string name="setting_widget">Startbildschirm-Widget</string>
+    <string name="setting_widget_desc">Fällige Aufgaben auf einen Blick auf dem Startbildschirm sehen</string>
     <string name="setting_widget_action">Hinzufügen</string>
 
     <string name="cd_mark_done">%1$s als erledigt markieren</string>

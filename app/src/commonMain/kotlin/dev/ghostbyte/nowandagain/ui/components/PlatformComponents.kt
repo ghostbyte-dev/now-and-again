@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -23,23 +24,27 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.ghostbyte.nowandagain.generated.resources.Res
 import dev.ghostbyte.nowandagain.generated.resources.app_name
 import dev.ghostbyte.nowandagain.generated.resources.language_system
-import dev.ghostbyte.nowandagain.generated.resources.notifications_blocked
+import dev.ghostbyte.nowandagain.generated.resources.notifications_allowed
+import dev.ghostbyte.nowandagain.generated.resources.notifications_blocked_desc
+import dev.ghostbyte.nowandagain.generated.resources.notifications_blocked_title
 import dev.ghostbyte.nowandagain.generated.resources.notifications_open_settings
 import dev.ghostbyte.nowandagain.generated.resources.section_language
-import dev.ghostbyte.nowandagain.generated.resources.section_widget
 import dev.ghostbyte.nowandagain.generated.resources.setting_widget
 import dev.ghostbyte.nowandagain.generated.resources.setting_widget_action
+import dev.ghostbyte.nowandagain.generated.resources.setting_widget_desc
 import dev.ghostbyte.nowandagain.generated.resources.widget_hint_action
 import dev.ghostbyte.nowandagain.generated.resources.widget_hint_body
 import dev.ghostbyte.nowandagain.generated.resources.widget_hint_close
 import dev.ghostbyte.nowandagain.generated.resources.widget_hint_manual
 import dev.ghostbyte.nowandagain.generated.resources.widget_hint_title
-import dev.ghostbyte.nowandagain.ui.settings.SectionLabel
+import dev.ghostbyte.nowandagain.ui.theme.rememberCheckIcon
 import dev.ghostbyte.nowandagain.ui.theme.rememberCloseIcon
 import org.jetbrains.compose.resources.stringResource
 
@@ -48,29 +53,125 @@ fun LanguageSelectionSection(
     selectedLanguage: String?,
     onLanguageSelected: (String?) -> Unit,
 ) {
-    SectionLabel(stringResource(Res.string.section_language))
-    val options = listOf(
-        null to stringResource(Res.string.language_system),
-        "en" to "English",
-        "de" to "Deutsch",
-    )
+    Column(Modifier.fillMaxWidth()) {
+        Text(
+            text = stringResource(Res.string.section_language),
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier
+                .padding(start = 24.dp, top = 20.dp, bottom = 6.dp)
+                .semantics { heading() },
+        )
 
-    SingleChoiceSegmentedButtonRow(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 12.dp)
-    ) {
-        options.forEachIndexed { index, (tag, label) ->
-            SegmentedButton(
-                selected = selectedLanguage == tag,
-                onClick = { onLanguageSelected(tag) },
-                shape = SegmentedButtonDefaults.itemShape(
-                    index = index,
-                    count = options.size,
-                    baseShape = MaterialTheme.shapes.small,
-                ),
-                icon = {},
-            ) { Text(label) }
+        val options = listOf(
+            null to stringResource(Res.string.language_system),
+            "en" to "English",
+            "de" to "Deutsch",
+        )
+
+        SingleChoiceSegmentedButtonRow(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp, vertical = 6.dp)
+        ) {
+            options.forEachIndexed { index, (tag, label) ->
+                SegmentedButton(
+                    selected = selectedLanguage == tag,
+                    onClick = { onLanguageSelected(tag) },
+                    shape = SegmentedButtonDefaults.itemShape(
+                        index = index,
+                        count = options.size,
+                        baseShape = MaterialTheme.shapes.small,
+                    ),
+                    icon = {},
+                ) { Text(label) }
+            }
+        }
+    }
+}
+
+@Composable
+fun NotificationStatusSection(
+    notificationsAllowed: Boolean?,
+    onOpenSettings: () -> Unit,
+) {
+    if (notificationsAllowed == null) return
+
+    if (!notificationsAllowed) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 6.dp),
+            shape = MaterialTheme.shapes.medium,
+            color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.15f),
+            border = BorderStroke(
+                1.dp,
+                MaterialTheme.colorScheme.error.copy(alpha = 0.25f),
+            ),
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(onClick = onOpenSettings)
+                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(Res.string.notifications_blocked_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        text = stringResource(Res.string.notifications_blocked_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Text(
+                    text = stringResource(Res.string.notifications_open_settings),
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
+        }
+    } else {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 6.dp),
+            shape = MaterialTheme.shapes.medium,
+            color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.3f),
+            border = BorderStroke(
+                1.dp,
+                MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f),
+            ),
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Icon(
+                    painter = rememberCheckIcon(),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(16.dp),
+                )
+                Text(
+                    text = stringResource(Res.string.notifications_allowed),
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }
@@ -79,50 +180,41 @@ fun LanguageSelectionSection(
 fun NotificationBlockedSection(
     onOpenSettings: () -> Unit,
 ) {
-    ListDivider()
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onOpenSettings)
-            .padding(horizontal = 20.dp, vertical = 20.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        Text(
-            stringResource(Res.string.notifications_blocked),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.weight(1f),
-        )
-        Text(
-            stringResource(Res.string.notifications_open_settings),
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
-        )
-    }
+    NotificationStatusSection(
+        notificationsAllowed = false,
+        onOpenSettings = onOpenSettings,
+    )
 }
 
 @Composable
 fun WidgetSettingRow(
     onRequestPin: () -> Unit,
 ) {
-    SectionLabel(stringResource(Res.string.section_widget))
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onRequestPin)
-            .padding(horizontal = 20.dp, vertical = 20.dp),
+            .padding(horizontal = 16.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text(
-            stringResource(Res.string.setting_widget),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.weight(1f),
-        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                stringResource(Res.string.setting_widget),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                stringResource(Res.string.setting_widget_desc),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         Text(
             stringResource(Res.string.setting_widget_action),
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary,
         )
     }
 }

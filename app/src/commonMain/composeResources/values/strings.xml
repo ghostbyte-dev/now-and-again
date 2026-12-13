@@ -79,7 +79,7 @@
 
     <!-- Notification and widget -->
     <string name="channel_name">Daily reminder</string>
-    <string name="channel_description">A morning summary of tasks that are due</string>
+    <string name="channel_description">A daily summary of tasks that are due</string>
     <string name="notification_title_many">%1$d tasks need you today</string>
     <string name="notification_more">+%1$d more</string>
     <string name="widget_empty">Nothing to keep up with</string>
@@ -100,10 +100,14 @@
     <string name="setting_reminder">Daily reminder</string>
     <string name="setting_reminder_time">Time</string>
     <string name="notifications_blocked">Notifications are turned off for this app.</string>
+    <string name="notifications_blocked_title">Notifications turned off</string>
+    <string name="notifications_blocked_desc">To receive your daily reminder, allow notifications in system settings.</string>
+    <string name="notifications_allowed">Notifications enabled</string>
     <string name="notifications_open_settings">Open settings</string>
 
     <string name="section_widget">Widget</string>
     <string name="setting_widget">Home screen widget</string>
+    <string name="setting_widget_desc">See what's due at a glance on your home screen</string>
     <string name="setting_widget_action">Add</string>
 
     <string name="section_language">Language</string>

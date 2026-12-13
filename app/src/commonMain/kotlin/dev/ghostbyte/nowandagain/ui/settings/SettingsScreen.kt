@@ -1,10 +1,12 @@
 package dev.ghostbyte.nowandagain.ui.settings
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,11 +21,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -49,6 +53,7 @@ import dev.ghostbyte.nowandagain.generated.resources.Res
 import dev.ghostbyte.nowandagain.generated.resources.action_cancel
 import dev.ghostbyte.nowandagain.generated.resources.action_ok
 import dev.ghostbyte.nowandagain.generated.resources.cd_back
+import dev.ghostbyte.nowandagain.generated.resources.channel_description
 import dev.ghostbyte.nowandagain.generated.resources.section_appearance
 import dev.ghostbyte.nowandagain.generated.resources.section_reminder
 import dev.ghostbyte.nowandagain.generated.resources.setting_reminder
@@ -58,7 +63,6 @@ import dev.ghostbyte.nowandagain.generated.resources.theme_dark
 import dev.ghostbyte.nowandagain.generated.resources.theme_light
 import dev.ghostbyte.nowandagain.generated.resources.theme_pink
 import dev.ghostbyte.nowandagain.generated.resources.theme_system
-import dev.ghostbyte.nowandagain.ui.components.ListDivider
 import dev.ghostbyte.nowandagain.ui.theme.TopBarButton
 import dev.ghostbyte.nowandagain.ui.theme.rememberBackIcon
 import org.jetbrains.compose.resources.stringResource
@@ -87,7 +91,7 @@ fun SettingsScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(120.dp)
+                    .height(96.dp)
                     .padding(horizontal = 20.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -111,7 +115,16 @@ fun SettingsScreen(
                 )
             }
 
-            SectionLabel(stringResource(Res.string.section_appearance))
+            // Appearance (Unboxed)
+            Text(
+                text = stringResource(Res.string.section_appearance),
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier
+                    .padding(start = 24.dp, top = 8.dp, bottom = 6.dp)
+                    .semantics { heading() },
+            )
             val modes = listOf(
                 ThemeMode.System to stringResource(Res.string.theme_system),
                 ThemeMode.Light to stringResource(Res.string.theme_light),
@@ -121,7 +134,7 @@ fun SettingsScreen(
             SingleChoiceSegmentedButtonRow(
                 Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 12.dp)
+                    .padding(horizontal = 20.dp, vertical = 6.dp)
             ) {
                 modes.forEachIndexed { index, (mode, label) ->
                     SegmentedButton(
@@ -137,40 +150,60 @@ fun SettingsScreen(
                 }
             }
 
+            // Platform Language Section (Android API 33+ / iOS, unboxed)
             PlatformLanguageSection()
 
-            SectionLabel(stringResource(Res.string.section_reminder))
-            SettingsRow(
-                title = stringResource(Res.string.setting_reminder),
-                onClick = {
-                    settingsRepository.setReminderEnabled(!settings.reminderEnabled)
-                },
-            ) {
-                Switch(checked = settings.reminderEnabled, onCheckedChange = null)
-            }
+            Spacer(Modifier.height(16.dp))
 
-            AnimatedVisibility(visible = settings.reminderEnabled) {
-                Column {
-                    ListDivider()
-                    SettingsRow(
-                        title = stringResource(Res.string.setting_reminder_time),
-                        onClick = { showTimePicker = true },
-                    ) {
-                        val formattedTime = remember(settings.reminderHour, settings.reminderMinute) {
-                            val h = settings.reminderHour.toString().padStart(2, '0')
-                            val m = settings.reminderMinute.toString().padStart(2, '0')
-                            "$h:$m"
-                        }
-                        Text(
-                            text = formattedTime,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
+            // Reminder & Notifications Card
+            SettingsCard(title = stringResource(Res.string.section_reminder)) {
+                SettingsRow(
+                    title = stringResource(Res.string.setting_reminder),
+                    subtitle = stringResource(Res.string.channel_description),
+                    onClick = {
+                        settingsRepository.setReminderEnabled(!settings.reminderEnabled)
+                    },
+                ) {
+                    Switch(checked = settings.reminderEnabled, onCheckedChange = null)
+                }
+
+                AnimatedVisibility(visible = settings.reminderEnabled) {
+                    Column {
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
                         )
+                        SettingsRow(
+                            title = stringResource(Res.string.setting_reminder_time),
+                            onClick = { showTimePicker = true },
+                        ) {
+                            val formattedTime = remember(settings.reminderHour, settings.reminderMinute) {
+                                val h = settings.reminderHour.toString().padStart(2, '0')
+                                val m = settings.reminderMinute.toString().padStart(2, '0')
+                                "$h:$m"
+                            }
+                            Surface(
+                                color = MaterialTheme.colorScheme.primaryContainer,
+                                shape = MaterialTheme.shapes.small,
+                            ) {
+                                Text(
+                                    text = formattedTime,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                                )
+                            }
+                        }
+                        PlatformNotificationSettingsSection()
+                        Spacer(Modifier.height(4.dp))
                     }
-                    PlatformNotificationSettingsSection()
                 }
             }
 
+            Spacer(Modifier.height(16.dp))
+
+            // Platform Widget Setting Section
             PlatformWidgetSettingSection()
 
             Spacer(Modifier.weight(1f))
@@ -197,6 +230,46 @@ fun SettingsScreen(
             },
             onDismiss = { showTimePicker = false },
         )
+    }
+}
+
+@Composable
+internal fun SettingsCard(
+    modifier: Modifier = Modifier,
+    title: String? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp, vertical = 8.dp),
+    ) {
+        if (title != null) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier
+                    .padding(start = 4.dp, bottom = 6.dp)
+                    .semantics { heading() },
+            )
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(
+                1.dp,
+                MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+            ),
+        ) {
+            Column(
+                modifier = Modifier.padding(vertical = 4.dp),
+            ) {
+                content()
+            }
+        }
     }
 }
 
@@ -230,6 +303,7 @@ private fun ReminderTimeDialog(
 @Composable
 private fun SettingsRow(
     title: String,
+    subtitle: String? = null,
     onClick: () -> Unit,
     trailing: @Composable () -> Unit,
 ) {
@@ -237,27 +311,24 @@ private fun SettingsRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(horizontal = 20.dp, vertical = 20.dp),
+            .padding(horizontal = 16.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text(
-            title,
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.weight(1f),
-        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                title,
+                style = MaterialTheme.typography.titleMedium,
+            )
+            if (subtitle != null) {
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
         trailing()
     }
-}
-
-@Composable
-internal fun SectionLabel(text: String) {
-    Text(
-        text,
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier
-            .padding(start = 20.dp, end = 20.dp, top = 40.dp, bottom = 8.dp)
-            .semantics { heading() },
-    )
 }

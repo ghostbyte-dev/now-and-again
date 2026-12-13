@@ -6,7 +6,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import dev.ghostbyte.nowandagain.ui.components.NotificationBlockedSection
+import dev.ghostbyte.nowandagain.ui.components.NotificationStatusSection
 
 @Composable
 actual fun PlatformNotificationSettingsSection() {
@@ -20,16 +20,15 @@ actual fun PlatformNotificationSettingsSection() {
         onPauseOrDispose {}
     }
 
-    if (!notificationsAllowed) {
-        NotificationBlockedSection(
-            onOpenSettings = {
-                val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(
-                    Settings.EXTRA_APP_PACKAGE, context.packageName
-                ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                try {
-                    context.startActivity(intent)
-                } catch (_: Exception) {}
-            },
-        )
-    }
+    NotificationStatusSection(
+        notificationsAllowed = notificationsAllowed,
+        onOpenSettings = {
+            val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(
+                Settings.EXTRA_APP_PACKAGE, context.packageName
+            ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            try {
+                context.startActivity(intent)
+            } catch (_: Exception) {}
+        },
+    )
 }

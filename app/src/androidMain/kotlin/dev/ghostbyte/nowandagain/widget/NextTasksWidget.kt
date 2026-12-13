@@ -283,7 +283,7 @@ private fun TaskRow(task: Task, now: LocalDateTime, barWidth: Dp, themeMode: The
                     )
                 }
             } else {
-                DoneButton(task)
+                DoneButton(task, status, themeMode)
             }
         }
 
@@ -298,10 +298,38 @@ private fun TaskRow(task: Task, now: LocalDateTime, barWidth: Dp, themeMode: The
 }
 
 @Composable
-private fun DoneButton(task: Task) {
+private fun DoneButton(task: Task, status: TaskStatus, themeMode: ThemeMode) {
     val context = LocalContext.current
+    val dark = when (themeMode) {
+        ThemeMode.System -> (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        ThemeMode.Light -> false
+        ThemeMode.Dark -> true
+        ThemeMode.Pink -> false
+    }
+
+    val colorScheme = when (themeMode) {
+        ThemeMode.System -> if (dark) DarkColorScheme else LightColorScheme
+        ThemeMode.Light -> LightColorScheme
+        ThemeMode.Dark -> DarkColorScheme
+        ThemeMode.Pink -> PinkColorScheme
+    }
+
+    val statusColors = when (themeMode) {
+        ThemeMode.System -> if (dark) DarkStatus else LightStatus
+        ThemeMode.Light -> LightStatus
+        ThemeMode.Dark -> DarkStatus
+        ThemeMode.Pink -> PinkStatus
+    }
+
+    val buttonColor = when (status) {
+        TaskStatus.DoneToday -> statusColors.success
+        TaskStatus.DueToday -> statusColors.warning
+        TaskStatus.Overdue -> statusColors.danger
+        TaskStatus.Fine -> colorScheme.primary
+    }
+
     Box(
-        modifier = GlanceModifier.size(44.dp).background(GlanceTheme.colors.primary)
+        modifier = GlanceModifier.size(44.dp).background(buttonColor)
             .cornerRadius(10.dp).clickable(
                 actionRunCallback<MarkDoneAction>(actionParametersOf(TaskIdKey to task.id))
             ),
@@ -310,7 +338,7 @@ private fun DoneButton(task: Task) {
         Image(
             provider = ImageProvider(R.drawable.ic_check),
             contentDescription = context.getString(R.string.cd_mark_done, task.name),
-            colorFilter = ColorFilter.tint(GlanceTheme.colors.onPrimary),
+            colorFilter = ColorFilter.tint(GlanceColorProvider(colorScheme.onPrimary)),
             modifier = GlanceModifier.size(24.dp),
         )
     }

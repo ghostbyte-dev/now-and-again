@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.multiplatform)
@@ -108,4 +110,31 @@ dependencies {
     add("kspIosArm64", libs.androidx.room.compiler)
     add("kspIosSimulatorArm64", libs.androidx.room.compiler)
     debugImplementation(libs.androidx.compose.ui.tooling)
+}
+
+val syncIosVersion = tasks.register("syncIosVersion") {
+    val rootDir = project.rootDir
+    val propertiesFile = File(rootDir, "gradle.properties")
+    val configFile = File(rootDir, "iosApp/Configuration/Config.xcconfig")
+
+    inputs.file(propertiesFile)
+    outputs.file(configFile)
+
+    doLast {
+        if (!propertiesFile.exists() || !configFile.exists()) return@doLast
+        val props = Properties()
+        propertiesFile.inputStream().use { props.load(it) }
+
+        val versionCode = props.getProperty("VERSION_CODE") ?: "1"
+        val versionName = props.getProperty("VERSION_NAME") ?: "1.0"
+
+        var content = configFile.readText()
+        content = content.replace(Regex("CURRENT_PROJECT_VERSION=.*"), "CURRENT_PROJECT_VERSION=$versionCode")
+        content = content.replace(Regex("MARKETING_VERSION=.*"), "MARKETING_VERSION=$versionName")
+        configFile.writeText(content)
+    }
+}
+
+tasks.matching { it.name.contains("embedAndSignAppleFramework") || it.name.startsWith("compileKotlinIos") }.configureEach {
+    dependsOn(syncIosVersion)
 }

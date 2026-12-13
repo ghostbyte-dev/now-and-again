@@ -169,6 +169,11 @@ fun HomeScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
+    androidx.lifecycle.compose.LifecycleResumeEffect(Unit) {
+        vm.refresh()
+        onPauseOrDispose {}
+    }
+
     var sheetMode by remember { mutableStateOf<SheetMode?>(null) }
 
     val topBarHeight = 120.dp

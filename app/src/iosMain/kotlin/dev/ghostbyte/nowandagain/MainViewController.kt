@@ -20,8 +20,12 @@ import dev.ghostbyte.nowandagain.notifications.ReminderScheduler
 import dev.ghostbyte.nowandagain.ui.AppNavigation
 import dev.ghostbyte.nowandagain.ui.theme.NowAndAgainTheme
 import platform.Foundation.NSLocale
+import platform.Foundation.NSNotificationCenter
+import platform.Foundation.NSOperationQueue
 import platform.Foundation.NSUserDefaults
 import platform.Foundation.preferredLanguages
+import platform.UIKit.UIApplicationDidBecomeActiveNotification
+import platform.UIKit.UIApplicationWillEnterForegroundNotification
 import platform.UIKit.UIViewController
 
 private const val APP_GROUP_ID = "group.dev.ghostbyte.nowandagain"
@@ -32,6 +36,22 @@ fun MainViewController(
     val database = getRoomDatabase(getDatabaseBuilder())
     val userDefaults = NSUserDefaults(suiteName = APP_GROUP_ID) ?: NSUserDefaults.standardUserDefaults
     val settingsRepository = SettingsRepository(NSUserDefaultsSettings(userDefaults))
+
+    NSNotificationCenter.defaultCenter.addObserverForName(
+        name = UIApplicationWillEnterForegroundNotification,
+        `object` = null,
+        queue = NSOperationQueue.mainQueue,
+    ) { _ ->
+        database.invalidationTracker.refreshAsync()
+    }
+
+    NSNotificationCenter.defaultCenter.addObserverForName(
+        name = UIApplicationDidBecomeActiveNotification,
+        `object` = null,
+        queue = NSOperationQueue.mainQueue,
+    ) { _ ->
+        database.invalidationTracker.refreshAsync()
+    }
 
     fun handleTaskOrSettingsChanged() {
         onTaskChanged?.invoke()

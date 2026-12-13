@@ -58,6 +58,10 @@ class HomeViewModel(
             HomeUiState(items = items, loading = false)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState(loading = false))
 
+    fun refresh() {
+        repo.refresh()
+    }
+
     fun addTask(name: String, intervalDays: Int) {
         viewModelScope.launch { repo.add(name, intervalDays) }
     }

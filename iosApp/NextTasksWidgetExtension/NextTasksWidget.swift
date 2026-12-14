@@ -311,7 +311,7 @@ enum AppThemeMode {
             }
             return Color(red: 0xE9/255.0, green: 0xB7/255.0, blue: 0xCB/255.0)
         case .dark:
-            return Color(red: 0x2A/255.0, green: 0x2A/255.0, blue: 0x2A/255.0)
+            return Color(red: 0x3A/255.0, green: 0x3A/255.0, blue: 0x3C/255.0)
         case .light, .system:
             return Color(red: 0xDD/255.0, green: 0xDD/255.0, blue: 0xDB/255.0)
         }

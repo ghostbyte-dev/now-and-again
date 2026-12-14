@@ -1,3 +1,6 @@
 package dev.ghostbyte.nowandagain
 
-actual val appVersionName: String = "0.4"
+import platform.Foundation.NSBundle
+
+actual val appVersionName: String
+    get() = (NSBundle.mainBundle.infoDictionary?.get("CFBundleShortVersionString") as? String) ?: "1.0"

@@ -88,6 +88,7 @@ import dev.ghostbyte.nowandagain.ui.theme.LightColorScheme
 import dev.ghostbyte.nowandagain.ui.theme.LightOutlineVariant
 import dev.ghostbyte.nowandagain.ui.theme.LightStatus
 import dev.ghostbyte.nowandagain.ui.theme.PinkColorScheme
+import dev.ghostbyte.nowandagain.ui.theme.PinkLightOrange
 import dev.ghostbyte.nowandagain.ui.theme.PinkOutlineVariant
 import dev.ghostbyte.nowandagain.ui.theme.PinkStatus
 import kotlinx.datetime.LocalDateTime
@@ -408,7 +409,11 @@ private fun SegmentedBar(progress: Float, intervalDays: Int, status: TaskStatus,
         TaskStatus.Overdue -> statusColors.danger
         TaskStatus.Fine -> colorScheme.primary
     }.toArgb()
-    val track = colorScheme.surfaceContainerHighest.toArgb()
+    val track = if (themeMode == ThemeMode.Pink && status == TaskStatus.DueToday) {
+        PinkLightOrange.toArgb()
+    } else {
+        colorScheme.surfaceContainerHighest.toArgb()
+    }
 
     val widthPx = (((LocalSize.current.width - 40.dp).value) * density).toInt().coerceIn(200, 720)
     val heightPx = (BarHeight.value * density).toInt().coerceAtLeast(8)

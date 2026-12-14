@@ -254,11 +254,22 @@ enum AppThemeMode {
     var primaryTextColor: Color {
         switch self {
         case .pink:
-            return Color(red: 0x3D/255.0, green: 0x0E/255.0, blue: 0x1E/255.0)
+            return Color(red: 0x7D/255.0, green: 0x1F/255.0, blue: 0x42/255.0)
         case .dark:
-            return Color(white: 0.93)
+            return Color(red: 0xED/255.0, green: 0xED/255.0, blue: 0xED/255.0)
         case .light, .system:
-            return Color(white: 0.1)
+            return Color(red: 0x1A/255.0, green: 0x1A/255.0, blue: 0x1A/255.0)
+        }
+    }
+
+    var primaryColor: Color {
+        switch self {
+        case .pink:
+            return Color(red: 0xD9/255.0, green: 0x3A/255.0, blue: 0x70/255.0)
+        case .dark:
+            return primaryTextColor
+        case .light, .system:
+            return primaryTextColor
         }
     }
 
@@ -267,34 +278,37 @@ enum AppThemeMode {
         case .pink:
             return Color(red: 0x80/255.0, green: 0x46/255.0, blue: 0x59/255.0)
         case .dark:
-            return Color(white: 0.64)
+            return Color(red: 0xA3/255.0, green: 0xA3/255.0, blue: 0xA3/255.0)
         case .light, .system:
-            return Color(white: 0.36)
+            return Color(red: 0x5C/255.0, green: 0x5C/255.0, blue: 0x5C/255.0)
         }
     }
 
     var dividerColor: Color {
         switch self {
         case .pink:
-            return Color(red: 0xE4/255.0, green: 0xBC/255.0, blue: 0xCB/255.0)
+            return Color(red: 0xE4/255.0, green: 0xBC/255.0, blue: 0xCB/255.0).opacity(0.5)
         case .dark:
-            return Color(white: 0.2)
+            return Color(red: 0x33/255.0, green: 0x33/255.0, blue: 0x33/255.0).opacity(0.5)
         case .light, .system:
-            return Color(white: 0.8)
+            return Color(red: 0xCF/255.0, green: 0xCF/255.0, blue: 0xCD/255.0).opacity(0.5)
         }
     }
 
-    var doneButtonBackgroundColor: Color {
-        primaryTextColor
+    func doneButtonBackgroundColor(status: TaskItem.TaskStatus) -> Color {
+        barFillColor(status: status)
     }
 
     var doneButtonIconColor: Color {
         backgroundColor
     }
 
-    var trackColor: Color {
+    func trackColor(status: TaskItem.TaskStatus) -> Color {
         switch self {
         case .pink:
+            if status == .dueToday {
+                return Color(red: 0xF7/255.0, green: 0xD7/255.0, blue: 0xC4/255.0)
+            }
             return Color(red: 0xE9/255.0, green: 0xB7/255.0, blue: 0xCB/255.0)
         case .dark:
             return Color(red: 0x2A/255.0, green: 0x2A/255.0, blue: 0x2A/255.0)
@@ -306,13 +320,34 @@ enum AppThemeMode {
     func barFillColor(status: TaskItem.TaskStatus) -> Color {
         switch status {
         case .doneToday:
-            return self == .dark ? Color(red: 0x81/255.0, green: 0xC7/255.0, blue: 0x84/255.0) : Color(red: 0x2E/255.0, green: 0x7D/255.0, blue: 0x32/255.0)
+            switch self {
+            case .pink:
+                return Color(red: 0x2D/255.0, green: 0x7D/255.0, blue: 0x46/255.0)
+            case .dark:
+                return Color(red: 0x81/255.0, green: 0xC7/255.0, blue: 0x84/255.0)
+            case .light, .system:
+                return Color(red: 0x2E/255.0, green: 0x7D/255.0, blue: 0x32/255.0)
+            }
         case .dueToday:
-            return self == .dark ? Color(red: 0xFF/255.0, green: 0xB7/255.0, blue: 0x4D/255.0) : Color(red: 0xD9/255.0, green: 0x70/255.0, blue: 0x00/255.0)
+            switch self {
+            case .pink:
+                return Color(red: 0xD9/255.0, green: 0x6B/255.0, blue: 0x27/255.0)
+            case .dark:
+                return Color(red: 0xFF/255.0, green: 0xB7/255.0, blue: 0x4D/255.0)
+            case .light, .system:
+                return Color(red: 0xD9/255.0, green: 0x70/255.0, blue: 0x00/255.0)
+            }
         case .overdue:
-            return self == .dark ? Color(red: 0xFF/255.0, green: 0x52/255.0, blue: 0x47/255.0) : Color(red: 0xB3/255.0, green: 0x26/255.0, blue: 0x1E/255.0)
+            switch self {
+            case .pink:
+                return Color(red: 0xC0/255.0, green: 0x26/255.0, blue: 0x36/255.0)
+            case .dark:
+                return Color(red: 0xFF/255.0, green: 0x52/255.0, blue: 0x47/255.0)
+            case .light, .system:
+                return Color(red: 0xB3/255.0, green: 0x26/255.0, blue: 0x1E/255.0)
+            }
         case .fine:
-            return primaryTextColor
+            return primaryColor
         }
     }
 }
@@ -375,6 +410,29 @@ struct NextTasksWidgetEntryView: View {
     }
 }
 
+struct CheckIconShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        let scaleX = rect.width / 24.0
+        let scaleY = rect.height / 24.0
+        var path = Path()
+        path.move(to: CGPoint(x: 5.0 * scaleX, y: 12.5 * scaleY))
+        path.addLine(to: CGPoint(x: 9.5 * scaleX, y: 17.0 * scaleY))
+        path.addLine(to: CGPoint(x: 19.0 * scaleX, y: 7.5 * scaleY))
+        return path
+    }
+}
+
+struct CheckIconView: View {
+    var color: Color
+    var size: CGFloat = 20
+
+    var body: some View {
+        CheckIconShape()
+            .stroke(color, style: StrokeStyle(lineWidth: 2.5 * (size / 24.0), lineCap: .round, lineJoin: .round))
+            .frame(width: size, height: size)
+    }
+}
+
 struct TaskRowView: View {
     let task: TaskItem
     let now: Date
@@ -399,19 +457,15 @@ struct TaskRowView: View {
                 }
                 Spacer(minLength: 8)
                 if status == .doneToday {
-                    Image(systemName: "checkmark")
-                        .font(.system(size: 16, weight: .bold))
-                        .foregroundColor(theme.variantTextColor)
+                    CheckIconView(color: theme.variantTextColor, size: 20)
                         .frame(width: 36, height: 36)
                 } else {
                     Button(intent: MarkTaskDoneIntent(taskId: task.id)) {
-                        Image(systemName: "checkmark")
-                            .font(.system(size: 16, weight: .bold))
-                            .foregroundColor(theme.doneButtonIconColor)
+                        CheckIconView(color: theme.doneButtonIconColor, size: 20)
                             .frame(width: 36, height: 36)
                             .background(
                                 RoundedRectangle(cornerRadius: 8)
-                                    .fill(theme.doneButtonBackgroundColor)
+                                    .fill(theme.doneButtonBackgroundColor(status: status))
                             )
                     }
                     .buttonStyle(.plain)
@@ -446,7 +500,7 @@ struct SegmentedProgressBar: View {
                     let part = min(max(progress * Float(count) - Float(i), 0.0), 1.0)
                     ZStack(alignment: .leading) {
                         RoundedRectangle(cornerRadius: 3)
-                            .fill(theme.trackColor)
+                            .fill(theme.trackColor(status: status))
                         if part > 0 {
                             GeometryReader { segGeo in
                                 RoundedRectangle(cornerRadius: 3)

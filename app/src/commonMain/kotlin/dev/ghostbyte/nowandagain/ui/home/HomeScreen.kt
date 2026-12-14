@@ -136,6 +136,9 @@ import dev.ghostbyte.nowandagain.ui.components.ListDivider
 import dev.ghostbyte.nowandagain.ui.components.ParticleBurstBox
 import dev.ghostbyte.nowandagain.ui.theme.AddTaskButton
 import dev.ghostbyte.nowandagain.ui.theme.SettingsButton
+import dev.ghostbyte.nowandagain.ui.theme.LocalStatusColors
+import dev.ghostbyte.nowandagain.ui.theme.PinkLightOrange
+import dev.ghostbyte.nowandagain.ui.theme.PinkStatus
 import dev.ghostbyte.nowandagain.ui.theme.barColor
 import dev.ghostbyte.nowandagain.ui.theme.rememberCheckIcon
 import kotlinx.coroutines.delay
@@ -421,10 +424,17 @@ private fun TaskListItem(
         }
         Spacer(Modifier.height(12.dp))
 
+        val trackColor = if (item.status == TaskStatus.DueToday && LocalStatusColors.current == PinkStatus) {
+            PinkLightOrange
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerHighest
+        }
+
         SegmentedProgressBar(
             progress = animated,
             days = item.task.intervalDays,
             color = barColor,
+            trackColor = trackColor,
         )
 
         Spacer(Modifier.height(8.dp))
@@ -642,6 +652,7 @@ private fun SegmentedProgressBar(
     color: Color,
     modifier: Modifier = Modifier,
     gapColor: Color = MaterialTheme.colorScheme.background,
+    trackColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
 ) {
     LinearProgressIndicator(
         progress = { progress },
@@ -660,7 +671,7 @@ private fun SegmentedProgressBar(
                 }
             },
         color = color,
-        trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+        trackColor = trackColor,
         strokeCap = StrokeCap.Butt,
         gapSize = 0.dp,
         drawStopIndicator = {},

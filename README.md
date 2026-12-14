@@ -59,7 +59,8 @@ Everything stays on your device.
  
 ## Install
  
-- **Google Play:** *coming soon*
+- **Google Play:** [play.google.com/store/apps/details?id=dev.ghostbyte.nowandagain](https://play.google.com/store/apps/details?id=dev.ghostbyte.nowandagain)
+- **App Store:** [apps.apple.com/us/app/now-and-again/id6846746970](https://apps.apple.com/us/app/now-and-again/id6846746970)
 - **APK**: [GitHub Releases](https://github.com/ghostbyte-dev/now-and-again/releases)
 
 **Requirements:** Android 10 (API 29) or newer.

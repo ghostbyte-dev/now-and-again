@@ -300,7 +300,7 @@ struct WidgetPalette {
         variantTextColor: Color(hex: 0x5C5C5C),
         dividerColor: Color(hex: 0xCFCFCD).opacity(0.5),
         track: Color(hex: 0xDDDDDB),
-        dueTodayTrack: Color(hex: 0xDDDDDB),
+        dueTodayTrack: Color(hex: 0xF6DDBF),
         success: Color(hex: 0x2E7D32),
         warning: Color(hex: 0xD97000),
         danger: Color(hex: 0xB3261E)
@@ -314,7 +314,7 @@ struct WidgetPalette {
         variantTextColor: Color(hex: 0xA3A3A3),
         dividerColor: Color(hex: 0x333333).opacity(0.5),
         track: Color(hex: 0x3A3A3C),
-        dueTodayTrack: Color(hex: 0x3A3A3C),
+        dueTodayTrack: Color(hex: 0x4D3B21),
         success: Color(hex: 0x81C784),
         warning: Color(hex: 0xFFB74D),
         danger: Color(hex: 0xFF5247)
@@ -342,7 +342,7 @@ struct WidgetPalette {
         variantTextColor: Color(hex: 0xD3A3B3),
         dividerColor: Color(hex: 0x52333F).opacity(0.5),
         track: Color(hex: 0x432934),
-        dueTodayTrack: Color(hex: 0x432934),
+        dueTodayTrack: Color(hex: 0x4D3B21),
         success: Color(hex: 0x81C784),
         warning: Color(hex: 0xFFB74D),
         danger: Color(hex: 0xFF5247)

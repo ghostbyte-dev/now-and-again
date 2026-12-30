@@ -16,6 +16,7 @@ val LightOutlineVariant = Color(0xFFCFCFCD)
 val LightRed = Color(0xFFB3261E)
 val LightGreen = Color(0xFF2E7D32)
 val LightOrange = Color(0xFFD97000)
+val LightOrangeTrack = Color(0xFFF6DDBF)
 
 // Dark
 val DarkBackground = Color(0xFF121212)
@@ -31,6 +32,7 @@ val DarkOutlineVariant = Color(0xFF333333)
 val DarkRed = Color(0xFFFF5247)
 val DarkGreen = Color(0xFF81C784)
 val DarkOrange = Color(0xFFFFB74D)
+val DarkOrangeTrack = Color(0xFF4D3B21)
 
 // Pink light
 val PinkBackground = Color(0xFFFDF0F4)
@@ -47,7 +49,7 @@ val PinkOutlineVariant = Color(0xFFE4BCCB)
 val PinkRed = Color(0xFFC02636)
 val PinkGreen = Color(0xFF2D7D46)
 val PinkOrange = Color(0xFFD96B27)
-val PinkLightOrange = Color(0xFFF7D7C4)
+val PinkOrangeTrack = Color(0xFFF7D7C4)
 
 // Pink dark
 val PinkDarkBackground = Color(0xFF1C1015)

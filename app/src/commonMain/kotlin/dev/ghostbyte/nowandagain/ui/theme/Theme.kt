@@ -147,12 +147,12 @@ data class AppPalette(
     val dark: Boolean,
     val colorScheme: ColorScheme,
     val statusColors: StatusColors,
-    /** Unfilled part of the progress bar for a task that is due today. */
-    val dueTodayTrack: Color = colorScheme.surfaceContainerHighest,
+    /** Unfilled part of the orange progress bar for a task that is due today. */
+    val dueTodayTrack: Color,
 )
 
 val LocalAppPalette = staticCompositionLocalOf {
-    AppPalette(ColorTheme.Neutral, dark = false, LightColorScheme, LightStatus)
+    AppPalette(ColorTheme.Neutral, dark = false, LightColorScheme, LightStatus, LightOrangeTrack)
 }
 
 fun ThemeMode.isDark(systemDark: Boolean): Boolean = when (this) {
@@ -168,13 +168,20 @@ inline fun appPalette(
     materialScheme: () -> ColorScheme,
 ): AppPalette {
     val defaultStatus = if (dark) DarkStatus else LightStatus
+    val defaultTrack = if (dark) DarkOrangeTrack else LightOrangeTrack
     return when (colorTheme) {
-        ColorTheme.Material -> AppPalette(colorTheme, dark, materialScheme(), defaultStatus)
+        ColorTheme.Material -> AppPalette(colorTheme, dark, materialScheme(), defaultStatus, defaultTrack)
         ColorTheme.Neutral ->
-            AppPalette(colorTheme, dark, if (dark) DarkColorScheme else LightColorScheme, defaultStatus)
+            AppPalette(
+                colorTheme,
+                dark,
+                if (dark) DarkColorScheme else LightColorScheme,
+                defaultStatus,
+                defaultTrack,
+            )
         ColorTheme.Pink ->
-            if (dark) AppPalette(colorTheme, dark, PinkDarkColorScheme, defaultStatus)
-            else AppPalette(colorTheme, dark, PinkColorScheme, PinkStatus, PinkLightOrange)
+            if (dark) AppPalette(colorTheme, dark, PinkDarkColorScheme, defaultStatus, defaultTrack)
+            else AppPalette(colorTheme, dark, PinkColorScheme, PinkStatus, PinkOrangeTrack)
     }
 }
 

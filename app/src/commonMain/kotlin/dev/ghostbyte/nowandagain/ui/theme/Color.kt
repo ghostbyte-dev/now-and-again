@@ -32,7 +32,7 @@ val DarkRed = Color(0xFFFF5247)
 val DarkGreen = Color(0xFF81C784)
 val DarkOrange = Color(0xFFFFB74D)
 
-// Pink
+// Pink light
 val PinkBackground = Color(0xFFFDF0F4)
 val PinkText = Color(0xFF7D1F42)
 val PinkPrimary = Color(0xFFD93A70)
@@ -48,3 +48,16 @@ val PinkRed = Color(0xFFC02636)
 val PinkGreen = Color(0xFF2D7D46)
 val PinkOrange = Color(0xFFD96B27)
 val PinkLightOrange = Color(0xFFF7D7C4)
+
+// Pink dark
+val PinkDarkBackground = Color(0xFF1C1015)
+val PinkDarkText = Color(0xFFFBDCE6)
+val PinkDarkPrimary = Color(0xFFFF8FB3)
+val PinkDarkLowest = Color(0xFF160B10)
+val PinkDarkLow = Color(0xFF24151B)
+val PinkDarkContainer = Color(0xFF2B1A21)
+val PinkDarkHigh = Color(0xFF352029)
+val PinkDarkHighest = Color(0xFF432934)
+val PinkDarkVariantText = Color(0xFFD3A3B3)
+val PinkDarkOutline = Color(0xFF9C7080)
+val PinkDarkOutlineVariant = Color(0xFF52333F)

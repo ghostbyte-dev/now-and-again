@@ -81,11 +81,14 @@
 
     <string name="settings_title">Einstellungen</string>
     <string name="cd_back">Zurück</string>
-    <string name="section_appearance">Darstellung</string>
+    <string name="section_theme">Design</string>
     <string name="theme_system">System</string>
     <string name="theme_light">Hell</string>
     <string name="theme_dark">Dunkel</string>
-    <string name="theme_pink">Rosa</string>
+    <string name="section_colors">Farben</string>
+    <string name="color_material">Material</string>
+    <string name="color_neutral">Neutral</string>
+    <string name="color_pink">Rosa</string>
     <string name="section_reminder">Erinnerung</string>
     <string name="section_widget">Widget</string>
     <string name="setting_reminder">Tägliche Erinnerung</string>

@@ -227,71 +227,60 @@ struct NextTasksTimelineProvider: TimelineProvider {
 
 // MARK: - SwiftUI Views & Theme Resolution
 
-enum AppThemeMode {
-    case system, light, dark, pink
+private extension Color {
+    init(hex: UInt32) {
+        self.init(
+            red: Double((hex >> 16) & 0xFF) / 255.0,
+            green: Double((hex >> 8) & 0xFF) / 255.0,
+            blue: Double(hex & 0xFF) / 255.0
+        )
+    }
+}
 
-    static func current(colorScheme: ColorScheme) -> AppThemeMode {
-        let str = UserDefaults(suiteName: "group.dev.ghostbyte.nowandagain")?.string(forKey: "theme_mode") ?? "System"
-        switch str {
-        case "Light": return .light
-        case "Dark": return .dark
-        case "Pink": return .pink
-        default: return colorScheme == .dark ? .dark : .light
+/// Mirrors the palettes of the app (Color.kt and Theme.kt).
+struct WidgetPalette {
+    let backgroundColor: Color
+    let primaryTextColor: Color
+    let primaryColor: Color
+    let onPrimaryColor: Color
+    let variantTextColor: Color
+    let dividerColor: Color
+    let track: Color
+    let dueTodayTrack: Color
+    let success: Color
+    let warning: Color
+    let danger: Color
+
+    static func current(colorScheme: ColorScheme) -> WidgetPalette {
+        let defaults = UserDefaults(suiteName: "group.dev.ghostbyte.nowandagain")
+        let mode = defaults?.string(forKey: "theme_mode") ?? "System"
+
+        // Saved by versions where pink was a theme mode; the app migrates it on its next launch.
+        if mode == "Pink" { return .pinkLight }
+
+        let dark: Bool
+        switch mode {
+        case "Light": dark = false
+        case "Dark": dark = true
+        default: dark = colorScheme == .dark
+        }
+
+        switch defaults?.string(forKey: "color_theme") {
+        case "Pink": return dark ? .pinkDark : .pinkLight
+        default: return dark ? .neutralDark : .neutralLight
         }
     }
 
-    var backgroundColor: Color {
-        switch self {
-        case .pink:
-            return Color(red: 0xFD/255.0, green: 0xF0/255.0, blue: 0xF4/255.0)
-        case .dark:
-            return Color(red: 0x12/255.0, green: 0x12/255.0, blue: 0x12/255.0)
-        case .light, .system:
-            return Color(red: 0xF5/255.0, green: 0xF5/255.0, blue: 0xF3/255.0)
-        }
+    func trackColor(status: TaskItem.TaskStatus) -> Color {
+        status == .dueToday ? dueTodayTrack : track
     }
 
-    var primaryTextColor: Color {
-        switch self {
-        case .pink:
-            return Color(red: 0x7D/255.0, green: 0x1F/255.0, blue: 0x42/255.0)
-        case .dark:
-            return Color(red: 0xED/255.0, green: 0xED/255.0, blue: 0xED/255.0)
-        case .light, .system:
-            return Color(red: 0x1A/255.0, green: 0x1A/255.0, blue: 0x1A/255.0)
-        }
-    }
-
-    var primaryColor: Color {
-        switch self {
-        case .pink:
-            return Color(red: 0xD9/255.0, green: 0x3A/255.0, blue: 0x70/255.0)
-        case .dark:
-            return primaryTextColor
-        case .light, .system:
-            return primaryTextColor
-        }
-    }
-
-    var variantTextColor: Color {
-        switch self {
-        case .pink:
-            return Color(red: 0x80/255.0, green: 0x46/255.0, blue: 0x59/255.0)
-        case .dark:
-            return Color(red: 0xA3/255.0, green: 0xA3/255.0, blue: 0xA3/255.0)
-        case .light, .system:
-            return Color(red: 0x5C/255.0, green: 0x5C/255.0, blue: 0x5C/255.0)
-        }
-    }
-
-    var dividerColor: Color {
-        switch self {
-        case .pink:
-            return Color(red: 0xE4/255.0, green: 0xBC/255.0, blue: 0xCB/255.0).opacity(0.5)
-        case .dark:
-            return Color(red: 0x33/255.0, green: 0x33/255.0, blue: 0x33/255.0).opacity(0.5)
-        case .light, .system:
-            return Color(red: 0xCF/255.0, green: 0xCF/255.0, blue: 0xCD/255.0).opacity(0.5)
+    func barFillColor(status: TaskItem.TaskStatus) -> Color {
+        switch status {
+        case .doneToday: return success
+        case .dueToday: return warning
+        case .overdue: return danger
+        case .fine: return primaryColor
         }
     }
 
@@ -300,56 +289,64 @@ enum AppThemeMode {
     }
 
     var doneButtonIconColor: Color {
-        backgroundColor
+        onPrimaryColor
     }
 
-    func trackColor(status: TaskItem.TaskStatus) -> Color {
-        switch self {
-        case .pink:
-            if status == .dueToday {
-                return Color(red: 0xF7/255.0, green: 0xD7/255.0, blue: 0xC4/255.0)
-            }
-            return Color(red: 0xE9/255.0, green: 0xB7/255.0, blue: 0xCB/255.0)
-        case .dark:
-            return Color(red: 0x3A/255.0, green: 0x3A/255.0, blue: 0x3C/255.0)
-        case .light, .system:
-            return Color(red: 0xDD/255.0, green: 0xDD/255.0, blue: 0xDB/255.0)
-        }
-    }
+    static let neutralLight = WidgetPalette(
+        backgroundColor: Color(hex: 0xF5F5F3),
+        primaryTextColor: Color(hex: 0x1A1A1A),
+        primaryColor: Color(hex: 0x1A1A1A),
+        onPrimaryColor: Color(hex: 0xF5F5F3),
+        variantTextColor: Color(hex: 0x5C5C5C),
+        dividerColor: Color(hex: 0xCFCFCD).opacity(0.5),
+        track: Color(hex: 0xDDDDDB),
+        dueTodayTrack: Color(hex: 0xDDDDDB),
+        success: Color(hex: 0x2E7D32),
+        warning: Color(hex: 0xD97000),
+        danger: Color(hex: 0xB3261E)
+    )
 
-    func barFillColor(status: TaskItem.TaskStatus) -> Color {
-        switch status {
-        case .doneToday:
-            switch self {
-            case .pink:
-                return Color(red: 0x2D/255.0, green: 0x7D/255.0, blue: 0x46/255.0)
-            case .dark:
-                return Color(red: 0x81/255.0, green: 0xC7/255.0, blue: 0x84/255.0)
-            case .light, .system:
-                return Color(red: 0x2E/255.0, green: 0x7D/255.0, blue: 0x32/255.0)
-            }
-        case .dueToday:
-            switch self {
-            case .pink:
-                return Color(red: 0xD9/255.0, green: 0x6B/255.0, blue: 0x27/255.0)
-            case .dark:
-                return Color(red: 0xFF/255.0, green: 0xB7/255.0, blue: 0x4D/255.0)
-            case .light, .system:
-                return Color(red: 0xD9/255.0, green: 0x70/255.0, blue: 0x00/255.0)
-            }
-        case .overdue:
-            switch self {
-            case .pink:
-                return Color(red: 0xC0/255.0, green: 0x26/255.0, blue: 0x36/255.0)
-            case .dark:
-                return Color(red: 0xFF/255.0, green: 0x52/255.0, blue: 0x47/255.0)
-            case .light, .system:
-                return Color(red: 0xB3/255.0, green: 0x26/255.0, blue: 0x1E/255.0)
-            }
-        case .fine:
-            return primaryColor
-        }
-    }
+    static let neutralDark = WidgetPalette(
+        backgroundColor: Color(hex: 0x121212),
+        primaryTextColor: Color(hex: 0xEDEDED),
+        primaryColor: Color(hex: 0xEDEDED),
+        onPrimaryColor: Color(hex: 0x121212),
+        variantTextColor: Color(hex: 0xA3A3A3),
+        dividerColor: Color(hex: 0x333333).opacity(0.5),
+        track: Color(hex: 0x3A3A3C),
+        dueTodayTrack: Color(hex: 0x3A3A3C),
+        success: Color(hex: 0x81C784),
+        warning: Color(hex: 0xFFB74D),
+        danger: Color(hex: 0xFF5247)
+    )
+
+    static let pinkLight = WidgetPalette(
+        backgroundColor: Color(hex: 0xFDF0F4),
+        primaryTextColor: Color(hex: 0x7D1F42),
+        primaryColor: Color(hex: 0xD93A70),
+        onPrimaryColor: Color(hex: 0xFDF0F4),
+        variantTextColor: Color(hex: 0x804659),
+        dividerColor: Color(hex: 0xE4BCCB).opacity(0.5),
+        track: Color(hex: 0xE9B7CB),
+        dueTodayTrack: Color(hex: 0xF7D7C4),
+        success: Color(hex: 0x2D7D46),
+        warning: Color(hex: 0xD96B27),
+        danger: Color(hex: 0xC02636)
+    )
+
+    static let pinkDark = WidgetPalette(
+        backgroundColor: Color(hex: 0x1C1015),
+        primaryTextColor: Color(hex: 0xFBDCE6),
+        primaryColor: Color(hex: 0xFF8FB3),
+        onPrimaryColor: Color(hex: 0x1C1015),
+        variantTextColor: Color(hex: 0xD3A3B3),
+        dividerColor: Color(hex: 0x52333F).opacity(0.5),
+        track: Color(hex: 0x432934),
+        dueTodayTrack: Color(hex: 0x432934),
+        success: Color(hex: 0x81C784),
+        warning: Color(hex: 0xFFB74D),
+        danger: Color(hex: 0xFF5247)
+    )
 }
 
 struct NextTasksWidgetEntryView: View {
@@ -359,7 +356,7 @@ struct NextTasksWidgetEntryView: View {
 
     var body: some View {
         let todayEpochDay = DateHelper.currentEpochDay(for: entry.date)
-        let theme = AppThemeMode.current(colorScheme: colorScheme)
+        let theme = WidgetPalette.current(colorScheme: colorScheme)
         let savedLang = UserDefaults(suiteName: "group.dev.ghostbyte.nowandagain")?.string(forKey: "app_language")
         let lang = savedLang ?? Locale.current.languageCode ?? "en"
         let isGerman = lang.starts(with: "de")
@@ -437,7 +434,7 @@ struct TaskRowView: View {
     let task: TaskItem
     let now: Date
     let todayEpochDay: Int
-    let theme: AppThemeMode
+    let theme: WidgetPalette
 
     var body: some View {
         let status = task.status(todayEpochDay: todayEpochDay)
@@ -485,7 +482,7 @@ struct SegmentedProgressBar: View {
     let progress: Float
     let intervalDays: Int
     let status: TaskItem.TaskStatus
-    let theme: AppThemeMode
+    let theme: WidgetPalette
 
     var body: some View {
         GeometryReader { geometry in

@@ -44,7 +44,7 @@ The text next to each bar always says the same thing in words, so you never need
 - **A progress bar with one segment per day**, so you can see the length of an interval at a glance.
 - **A daily reminder** at a time you choose (9:00 by default). It lists the tasks that are due today or overdue, and it stays quiet when there's nothing to do. Tapping it opens the app.
 - **A home screen widget** that shows your tasks, scrolls when there are many, and lets you tap the check without opening the app.
-- **Light, dark or system theme.** The design is black and white, and color only appears when something needs attention.
+- **Light, dark or system theme**, combined with a color style: neutral, pink or, on Android, Material (your wallpaper colors on Android 12 and newer). The default neutral design is black and white, and color only appears when something needs attention.
 - **English and German**, with a language picker in the settings on Android 13 and newer.
 
 ## Privacy

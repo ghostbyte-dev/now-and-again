@@ -14,13 +14,13 @@ import androidx.lifecycle.lifecycleScope
 import androidx.work.ExistingWorkPolicy
 import com.russhwolf.settings.SharedPreferencesSettings
 import dev.ghostbyte.nowandagain.data.SettingsRepository
-import dev.ghostbyte.nowandagain.data.ThemeMode
 import dev.ghostbyte.nowandagain.data.getDatabaseBuilder
 import dev.ghostbyte.nowandagain.data.getRoomDatabase
 import dev.ghostbyte.nowandagain.notifications.Notifications
 import dev.ghostbyte.nowandagain.notifications.ReminderScheduler
 import dev.ghostbyte.nowandagain.ui.AppNavigation
 import dev.ghostbyte.nowandagain.ui.theme.NowAndAgainTheme
+import dev.ghostbyte.nowandagain.ui.theme.isDark
 import dev.ghostbyte.nowandagain.widget.NextTasksWidget
 import kotlinx.coroutines.launch
 
@@ -41,14 +41,9 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val settings by settingsRepo.settings.collectAsStateWithLifecycle()
-            val dark = when (settings.themeMode) {
-                ThemeMode.System -> isSystemInDarkTheme()
-                ThemeMode.Light -> false
-                ThemeMode.Dark -> true
-                ThemeMode.Pink -> false
-            }
+            val dark = settings.themeMode.isDark(isSystemInDarkTheme())
 
-            androidx.compose.runtime.LaunchedEffect(settings.themeMode) {
+            androidx.compose.runtime.LaunchedEffect(settings.themeMode, settings.colorTheme) {
                 NextTasksWidget.refresh(applicationContext)
             }
 
@@ -64,7 +59,7 @@ class MainActivity : ComponentActivity() {
                 onDispose {}
             }
 
-            NowAndAgainTheme(themeMode = settings.themeMode) {
+            NowAndAgainTheme(themeMode = settings.themeMode, colorTheme = settings.colorTheme) {
                 AppNavigation(
                     database = database,
                     settingsRepository = settingsRepo,

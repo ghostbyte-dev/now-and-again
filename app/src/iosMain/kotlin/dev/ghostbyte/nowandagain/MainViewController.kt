@@ -80,7 +80,7 @@ fun MainViewController(
             }
         }
 
-        LaunchedEffect(settings.themeMode) {
+        LaunchedEffect(settings.themeMode, settings.colorTheme) {
             onTaskChanged?.invoke()
         }
 
@@ -93,7 +93,7 @@ fun MainViewController(
 
         key(languageTag) {
             CompositionLocalProvider(providableLocaleList provides localeList) {
-                NowAndAgainTheme(themeMode = settings.themeMode) {
+                NowAndAgainTheme(themeMode = settings.themeMode, colorTheme = settings.colorTheme) {
                     AppNavigation(
                         database = database,
                         settingsRepository = settingsRepository,

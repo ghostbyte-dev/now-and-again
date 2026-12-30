@@ -47,6 +47,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.ghostbyte.nowandagain.appVersionName
+import dev.ghostbyte.nowandagain.data.ColorTheme
 import dev.ghostbyte.nowandagain.data.SettingsRepository
 import dev.ghostbyte.nowandagain.data.ThemeMode
 import dev.ghostbyte.nowandagain.generated.resources.Res
@@ -54,16 +55,20 @@ import dev.ghostbyte.nowandagain.generated.resources.action_cancel
 import dev.ghostbyte.nowandagain.generated.resources.action_ok
 import dev.ghostbyte.nowandagain.generated.resources.cd_back
 import dev.ghostbyte.nowandagain.generated.resources.channel_description
-import dev.ghostbyte.nowandagain.generated.resources.section_appearance
+import dev.ghostbyte.nowandagain.generated.resources.color_material
+import dev.ghostbyte.nowandagain.generated.resources.color_neutral
+import dev.ghostbyte.nowandagain.generated.resources.color_pink
+import dev.ghostbyte.nowandagain.generated.resources.section_colors
 import dev.ghostbyte.nowandagain.generated.resources.section_reminder
+import dev.ghostbyte.nowandagain.generated.resources.section_theme
 import dev.ghostbyte.nowandagain.generated.resources.setting_reminder
 import dev.ghostbyte.nowandagain.generated.resources.setting_reminder_time
 import dev.ghostbyte.nowandagain.generated.resources.settings_title
 import dev.ghostbyte.nowandagain.generated.resources.theme_dark
 import dev.ghostbyte.nowandagain.generated.resources.theme_light
-import dev.ghostbyte.nowandagain.generated.resources.theme_pink
 import dev.ghostbyte.nowandagain.generated.resources.theme_system
 import dev.ghostbyte.nowandagain.ui.theme.TopBarButton
+import dev.ghostbyte.nowandagain.ui.theme.availableColorThemes
 import dev.ghostbyte.nowandagain.ui.theme.rememberBackIcon
 import org.jetbrains.compose.resources.stringResource
 
@@ -116,39 +121,32 @@ fun SettingsScreen(
             }
 
             // Appearance (Unboxed)
-            Text(
-                text = stringResource(Res.string.section_appearance),
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier
-                    .padding(start = 24.dp, top = 8.dp, bottom = 6.dp)
-                    .semantics { heading() },
+            SegmentedSetting(
+                title = stringResource(Res.string.section_theme),
+                options = listOf(
+                    ThemeMode.System to stringResource(Res.string.theme_system),
+                    ThemeMode.Light to stringResource(Res.string.theme_light),
+                    ThemeMode.Dark to stringResource(Res.string.theme_dark),
+                ),
+                selected = settings.themeMode,
+                onSelect = settingsRepository::setThemeMode,
+                modifier = Modifier.padding(top = 8.dp),
             )
-            val modes = listOf(
-                ThemeMode.System to stringResource(Res.string.theme_system),
-                ThemeMode.Light to stringResource(Res.string.theme_light),
-                ThemeMode.Dark to stringResource(Res.string.theme_dark),
-                ThemeMode.Pink to stringResource(Res.string.theme_pink),
+            SegmentedSetting(
+                title = stringResource(Res.string.section_colors),
+                options = availableColorThemes.map { theme ->
+                    theme to stringResource(
+                        when (theme) {
+                            ColorTheme.Material -> Res.string.color_material
+                            ColorTheme.Neutral -> Res.string.color_neutral
+                            ColorTheme.Pink -> Res.string.color_pink
+                        }
+                    )
+                },
+                selected = settings.colorTheme,
+                onSelect = settingsRepository::setColorTheme,
+                modifier = Modifier.padding(top = 20.dp),
             )
-            SingleChoiceSegmentedButtonRow(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 6.dp)
-            ) {
-                modes.forEachIndexed { index, (mode, label) ->
-                    SegmentedButton(
-                        selected = settings.themeMode == mode,
-                        onClick = { settingsRepository.setThemeMode(mode) },
-                        shape = SegmentedButtonDefaults.itemShape(
-                            index = index,
-                            count = modes.size,
-                            baseShape = MaterialTheme.shapes.small,
-                        ),
-                        icon = {},
-                    ) { Text(label) }
-                }
-            }
 
             // Platform Language Section (Android API 33+ / iOS, unboxed)
             PlatformLanguageSection()
@@ -230,6 +228,45 @@ fun SettingsScreen(
             },
             onDismiss = { showTimePicker = false },
         )
+    }
+}
+
+@Composable
+private fun <T> SegmentedSetting(
+    title: String,
+    options: List<Pair<T, String>>,
+    selected: T,
+    onSelect: (T) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier.fillMaxWidth()) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier
+                .padding(start = 24.dp, bottom = 6.dp)
+                .semantics { heading() },
+        )
+        SingleChoiceSegmentedButtonRow(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp, vertical = 6.dp)
+        ) {
+            options.forEachIndexed { index, (value, label) ->
+                SegmentedButton(
+                    selected = selected == value,
+                    onClick = { onSelect(value) },
+                    shape = SegmentedButtonDefaults.itemShape(
+                        index = index,
+                        count = options.size,
+                        baseShape = MaterialTheme.shapes.small,
+                    ),
+                    icon = {},
+                ) { Text(label) }
+            }
+        }
     }
 }
 

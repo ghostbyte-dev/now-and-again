@@ -136,9 +136,7 @@ import dev.ghostbyte.nowandagain.ui.components.ListDivider
 import dev.ghostbyte.nowandagain.ui.components.ParticleBurstBox
 import dev.ghostbyte.nowandagain.ui.theme.AddTaskButton
 import dev.ghostbyte.nowandagain.ui.theme.SettingsButton
-import dev.ghostbyte.nowandagain.ui.theme.LocalStatusColors
-import dev.ghostbyte.nowandagain.ui.theme.PinkLightOrange
-import dev.ghostbyte.nowandagain.ui.theme.PinkStatus
+import dev.ghostbyte.nowandagain.ui.theme.LocalAppPalette
 import dev.ghostbyte.nowandagain.ui.theme.barColor
 import dev.ghostbyte.nowandagain.ui.theme.rememberCheckIcon
 import kotlinx.coroutines.delay
@@ -424,8 +422,8 @@ private fun TaskListItem(
         }
         Spacer(Modifier.height(12.dp))
 
-        val trackColor = if (item.status == TaskStatus.DueToday && LocalStatusColors.current == PinkStatus) {
-            PinkLightOrange
+        val trackColor = if (item.status == TaskStatus.DueToday) {
+            LocalAppPalette.current.dueTodayTrack
         } else {
             MaterialTheme.colorScheme.surfaceContainerHighest
         }

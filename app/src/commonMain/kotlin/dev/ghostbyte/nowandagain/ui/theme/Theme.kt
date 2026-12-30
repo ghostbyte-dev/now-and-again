@@ -1,11 +1,16 @@
 package dev.ghostbyte.nowandagain.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
+import dev.ghostbyte.nowandagain.data.ColorTheme
 import dev.ghostbyte.nowandagain.data.ThemeMode
 
 val LightColorScheme = lightColorScheme(
@@ -104,36 +109,97 @@ val PinkColorScheme = lightColorScheme(
     inversePrimary = PinkPrimary,
 )
 
+val PinkDarkColorScheme = darkColorScheme(
+    primary = PinkDarkPrimary,
+    onPrimary = PinkDarkBackground,
+    primaryContainer = PinkDarkHighest,
+    onPrimaryContainer = PinkDarkText,
+    secondary = PinkDarkVariantText,
+    onSecondary = PinkDarkBackground,
+    secondaryContainer = PinkDarkHighest,
+    onSecondaryContainer = PinkDarkText,
+    tertiary = PinkDarkVariantText,
+    onTertiary = PinkDarkBackground,
+    background = PinkDarkBackground,
+    onBackground = PinkDarkText,
+    surface = PinkDarkBackground,
+    onSurface = PinkDarkText,
+    surfaceVariant = PinkDarkHigh,
+    onSurfaceVariant = PinkDarkVariantText,
+    surfaceContainerLowest = PinkDarkLowest,
+    surfaceContainerLow = PinkDarkLow,
+    surfaceContainer = PinkDarkContainer,
+    surfaceContainerHigh = PinkDarkHigh,
+    surfaceContainerHighest = PinkDarkHighest,
+    outline = PinkDarkOutline,
+    outlineVariant = PinkDarkOutlineVariant,
+    error = DarkRed,
+    onError = PinkDarkBackground,
+    onErrorContainer = PinkDarkText,
+    inverseSurface = PinkDarkText,
+    inverseOnSurface = PinkDarkBackground,
+    inversePrimary = PinkDarkPrimary,
+)
+
+@Immutable
+data class AppPalette(
+    val colorTheme: ColorTheme,
+    val dark: Boolean,
+    val colorScheme: ColorScheme,
+    val statusColors: StatusColors,
+    /** Unfilled part of the progress bar for a task that is due today. */
+    val dueTodayTrack: Color = colorScheme.surfaceContainerHighest,
+)
+
+val LocalAppPalette = staticCompositionLocalOf {
+    AppPalette(ColorTheme.Neutral, dark = false, LightColorScheme, LightStatus)
+}
+
+fun ThemeMode.isDark(systemDark: Boolean): Boolean = when (this) {
+    ThemeMode.System -> systemDark
+    ThemeMode.Light -> false
+    ThemeMode.Dark -> true
+}
+
+/** [materialScheme] is only evaluated for [ColorTheme.Material], since it depends on the platform. */
+inline fun appPalette(
+    colorTheme: ColorTheme,
+    dark: Boolean,
+    materialScheme: () -> ColorScheme,
+): AppPalette {
+    val defaultStatus = if (dark) DarkStatus else LightStatus
+    return when (colorTheme) {
+        ColorTheme.Material -> AppPalette(colorTheme, dark, materialScheme(), defaultStatus)
+        ColorTheme.Neutral ->
+            AppPalette(colorTheme, dark, if (dark) DarkColorScheme else LightColorScheme, defaultStatus)
+        ColorTheme.Pink ->
+            if (dark) AppPalette(colorTheme, dark, PinkDarkColorScheme, defaultStatus)
+            else AppPalette(colorTheme, dark, PinkColorScheme, PinkStatus, PinkLightOrange)
+    }
+}
+
+/** The color themes that can be picked in the settings on this platform. */
+expect val availableColorThemes: List<ColorTheme>
+
+/** Wallpaper based colors where the platform has them, otherwise the Material 3 baseline colors. */
+@Composable
+expect fun materialColorScheme(dark: Boolean): ColorScheme
+
 @Composable
 fun NowAndAgainTheme(
     themeMode: ThemeMode = ThemeMode.System,
-    darkTheme: Boolean = when (themeMode) {
-        ThemeMode.System -> isSystemInDarkTheme()
-        ThemeMode.Light -> false
-        ThemeMode.Dark -> true
-        ThemeMode.Pink -> false
-    },
+    colorTheme: ColorTheme = ColorTheme.Neutral,
     content: @Composable () -> Unit,
 ) {
-    val colorScheme = when (themeMode) {
-        ThemeMode.System -> if (darkTheme) DarkColorScheme else LightColorScheme
-        ThemeMode.Light -> LightColorScheme
-        ThemeMode.Dark -> DarkColorScheme
-        ThemeMode.Pink -> PinkColorScheme
-    }
-
-    val statusColors = when (themeMode) {
-        ThemeMode.System -> if(darkTheme) DarkStatus else LightStatus
-        ThemeMode.Light -> LightStatus
-        ThemeMode.Dark -> DarkStatus
-        ThemeMode.Pink -> PinkStatus
-    }
+    val dark = themeMode.isDark(isSystemInDarkTheme())
+    val palette = appPalette(colorTheme, dark) { materialColorScheme(dark) }
 
     CompositionLocalProvider(
-        LocalStatusColors provides statusColors,
+        LocalAppPalette provides palette,
+        LocalStatusColors provides palette.statusColors,
     ) {
         MaterialTheme(
-            colorScheme = colorScheme,
+            colorScheme = palette.colorScheme,
             typography = appTypography(),
             shapes = AppShapes,
             content = content,
